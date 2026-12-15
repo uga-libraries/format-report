@@ -1,4 +1,5 @@
 Format_Name,Standardized_Format_Name,Format_Type
+DPX,Digital Moving Picture Exchange Bitmap,image
 JPEG,JPEG,image
 JPEG 2000 JP2,JP2,image
 JPEG EXIF,JPEG,image
@@ -6,6 +7,10 @@ JPEG File Interchange Format,JPEG,image
 Microsoft Excel,Microsoft Excel,spreadsheet
 Microsoft Excel 2007+,Microsoft Excel,spreadsheet
 Microsoft Excel 3 Worksheet,Microsoft Excel,spreadsheet
+Microsoft Word Binary File Format,Microsoft Word,text
 Microsoft Works Spreadsheet,Microsoft Works Spreadsheet,spreadsheet
 Microsoft Works Spreadsheet for Macintosh,Microsoft Works Spreadsheet,spreadsheet
+Tagged Image File Format,TIFF,image
+TIFF,TIFF,image
 ZIP Format,ZIP Format,archive
+cue,Cue Sheet,application
