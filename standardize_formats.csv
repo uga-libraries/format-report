@@ -1,4 +1,4 @@
-Format_Name,Standardized_Format_Name,Format_Type
+ÔªøFormat_Name,Standardized_Format_Name,Format_Type
 # ISO 9660 CD-ROM filesystem data '',ISO 9660 CD-ROM filesystem data,application
 # ISO 9660 CD-ROM filesystem data ''DataDVD'',ISO 9660 CD-ROM filesystem data,application
 # ISO 9660 CD-ROM filesystem data 'DEIS_7_30_99',ISO 9660 CD-ROM filesystem data,application
@@ -444,17 +444,17 @@ VISX image file,VisX Image Format,image
 VOB,Video Object File,video
 WARC,WARC,web_archive
 WARC Archive version 1.0\015,WARC,web_archive
-WARC Archive version 1.0\015grams\@“\177BÆ,WARC,web_archive
-WARC Archive version 1.0\015grams\\034;¬,WARC,web_archive
-WARC Archive version 1.0\015grams\øÇ:ÛXä,WARC,web_archive
-WARC Archive version 1.0\015grams\î0˛øJ?,WARC,web_archive
-WARC Archive version 1.0\015grams\ß¬wKs∂,WARC,web_archive
-WARC Archive version 1.0\015grams\Ωäﬂ0Jé,WARC,web_archive
-WARC Archive version 1.0\015grams\DW∫Y¨¿,WARC,web_archive
-WARC Archive version 1.0\015grams\Í%‘Ë“d,WARC,web_archive
-WARC Archive version 1.0\015grams\È\0266äã,WARC,web_archive
-"WARC Archive version 1.0\015grams\ı""–‘Jå",WARC,web_archive
-WARC Archive version 1.0\015grams\éP~¨∫‡,WARC,web_archive
+WARC Archive version 1.0\015grams\@√í\177B¬Æ,WARC,web_archive
+WARC Archive version 1.0\015grams\\034;√Ç,WARC,web_archive
+WARC Archive version 1.0\015grams\¬ø‚Äö:√≥X≈†,WARC,web_archive
+WARC Archive version 1.0\015grams\‚Äù0√æ¬øJ?,WARC,web_archive
+WARC Archive version 1.0\015grams\¬ß√ÇwKs¬∂,WARC,web_archive
+WARC Archive version 1.0\015grams\¬Ω≈†√ü0J≈Ω,WARC,web_archive
+WARC Archive version 1.0\015grams\DW¬∫Y¬¨√Ä,WARC,web_archive
+WARC Archive version 1.0\015grams\√™%√î√®√íd,WARC,web_archive
+WARC Archive version 1.0\015grams\√©\0266≈†‚Äπ,WARC,web_archive
+"WARC Archive version 1.0\015grams\√µ""√ê√îJ≈í",WARC,web_archive
+WARC Archive version 1.0\015grams\≈ΩP~¬¨¬∫√†,WARC,web_archive
 wav,Waveform Audio,audio
 Wave,WAVE,audio
 Waveform Audio,Waveform Audio,audio
