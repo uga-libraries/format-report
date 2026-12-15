@@ -1,6 +1,6 @@
 import os
 import unittest
-from update_standardization import check_argument
+from update_standardization import check_arguments
 
 
 class MyTestCase(unittest.TestCase):
@@ -14,7 +14,7 @@ class MyTestCase(unittest.TestCase):
         """Test for when both required arguments are present and valid."""
         # Makes the variable used for function input and runs the function being tested.
         arg_list = ["update_standardization.py", self.report, self.standard]
-        report_folder, standardize_formats, error_list = check_argument(arg_list)
+        report_folder, standardize_formats, error_list = check_arguments(arg_list)
 
         # Tests that each of the returned values is correct.
         self.assertEqual(self.report, report_folder, "Problem with correct, report_folder")
@@ -25,7 +25,7 @@ class MyTestCase(unittest.TestCase):
         """Test for when both the required arguments are not present."""
         # Makes the variable used for function input and runs the function being tested.
         arg_list = ["update_standardization.py"]
-        report_folder, standardize_formats, error_list = check_argument(arg_list)
+        report_folder, standardize_formats, error_list = check_arguments(arg_list)
 
         # Tests that each of the returned values is correct.
         self.assertEqual(None, report_folder, "Problem with too_few, report_folder")
@@ -37,7 +37,7 @@ class MyTestCase(unittest.TestCase):
         """Test for when more than the required arguments are present."""
         # Makes the variable used for function input and runs the function being tested.
         arg_list = ["update_standardization.py", self.report, self.standard, "extra"]
-        report_folder, standardize_formats, error_list = check_argument(arg_list)
+        report_folder, standardize_formats, error_list = check_arguments(arg_list)
 
         # Tests that each of the returned values is correct.
         self.assertEqual(None, report_folder, "Problem with too_many, report_folder")
@@ -50,7 +50,7 @@ class MyTestCase(unittest.TestCase):
         # Makes the variable used for function input and runs the function being tested.
         standardize = os.path.join(os.getcwd(), "standardize_error.csv")
         arg_list = ["update_standardization.py", self.report, standardize]
-        report_folder, standardize_formats, error_list = check_argument(arg_list)
+        report_folder, standardize_formats, error_list = check_arguments(arg_list)
 
         # Tests that each of the returned values is correct.
         self.assertEqual(self.report, report_folder, "Problem with name_error, report_folder")
@@ -62,7 +62,7 @@ class MyTestCase(unittest.TestCase):
         """Test for when the required arguments are present but not valid path."""
         # Makes the variable used for function input and runs the function being tested.
         arg_list = ["update_standardization.py", "report_error", "csv_error"]
-        report_folder, standardize_formats, error_list = check_argument(arg_list)
+        report_folder, standardize_formats, error_list = check_arguments(arg_list)
 
         # Tests that each of the returned values is correct.
         self.assertEqual(None, report_folder, "Problem with path_error, report_folder")

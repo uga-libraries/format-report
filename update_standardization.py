@@ -19,7 +19,7 @@ import os
 import sys
 
 
-def check_argument(arg_list):
+def check_arguments(arg_list):
     """Check that the required arguments report_folder and standard_csv are present and correct
 
     Parameters:
@@ -164,7 +164,7 @@ if __name__ == '__main__':
 
     # Verifies the required argument is present and the path is valid.
     # If there was an error, prints the error(s) and exits the script.
-    report_folder, standardize_formats, error_list = check_argument(sys.argv)
+    report_folder, standardize_formats, error_list = check_arguments(sys.argv)
     if len(error_list) != 0:
         for error in error_list:
             print(error)

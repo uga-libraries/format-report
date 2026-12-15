@@ -37,7 +37,7 @@ import numpy as np
 import os
 import pandas as pd
 import sys
-from update_standardization import check_argument
+from update_standardization import check_arguments
 
 
 def archive_overview(df_aip, df_group, usage):
@@ -563,7 +563,7 @@ if __name__ == '__main__':
 
     # Verifies the required argument is present and the path is valid.
     # If there was an error, prints the error and exits the script.
-    report_folder, error_message = check_argument(sys.argv)
+    report_folder, error_message = check_arguments(sys.argv)
     if error_message:
         print(error_message)
         print("Script usage: python path/archive_reports.py report_folder")
