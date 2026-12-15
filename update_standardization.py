@@ -56,11 +56,12 @@ def check_arguments(arg_list):
     return report_path, csv_path, errors
 
 
-def format_check(report_folder_path):
+def format_check(report_folder_path, standardize_path):
     """Check if every format name from every format report is in standardize_format.csv
 
     Parameters:
         report_folder_path : the path to the folder which contains ARCHive's group file format reports
+        standardize_path : the path to standardize_formats.csv, which is in the script repository
 
     Returns:
         formats_dictionary : dictionary with the format names for keys and values of "Found" or "Missing"
@@ -87,17 +88,18 @@ def format_check(report_folder_path):
                 except IndexError:
                     continue
                 if format_name not in formats_dictionary:
-                    match_status = in_standard(report_folder_path, format_name)
+                    match_status = in_standard(format_name, standardize_path)
                     formats_dictionary[format_name] = match_status
 
     return formats_dictionary
 
 
-def in_standard(format_to_check):
+def in_standard(format_to_check, standardize_path):
     """Check if a single format name is in standardize_format.csv
 
     Parameters:
         format_to_check : the name of a format
+        standardize_path : the path to standardize_formats.csv, which is in the script repository
 
     Returns:
         The string "Found" if the format name is in standardize_format.csv,
@@ -109,12 +111,9 @@ def in_standard(format_to_check):
     if format_to_check.startswith("ERROR: cannot read"):
         return "Missing"
 
-    # Path to standardize_formats.csv, which is in the script repo.
-    standardize_formats_csv = os.path.join(sys.path[1], "standardize_formats.csv")
-
     # Reads standardize_formats.csv and compares the format to every format in the CSV.
     # If it matches (case insensitive), returns "Found".
-    with open(standardize_formats_csv, encoding="utf-8") as open_standard:
+    with open(standardize_path, encoding="utf-8") as open_standard:
         read_standard = csv.reader(open_standard)
         for standardize_row in read_standard:
             if format_to_check.lower() == standardize_row[0].lower():
@@ -181,7 +180,7 @@ if __name__ == '__main__':
 
     # Makes a dictionary with a unique set of formats from the format archive_reports as the key
     # and 'Found' or 'Missing' for the value to indicate if it is in the standardize_formats.csv.
-    formats_checked = format_check(report_folder)
+    formats_checked = format_check(report_folder, standardize_formats)
 
     # Saves any formats that are no in standardize_formats.csv to a file in the report folder.
     # Prints a message if there were new formats so the archivist knows to check for the file.
