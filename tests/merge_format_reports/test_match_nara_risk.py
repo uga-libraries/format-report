@@ -30,11 +30,11 @@ class MyTestCase(unittest.TestCase):
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['Electronic Mail Format', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'Electronic Mail Format',
                      'https://www.nationalarchives.gov.uk/pronom/fmt/278', 'Low Risk', 'Retain', 'Format Name'],
-                    ['ROM Image', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'ROM Image', np.NaN, 'Moderate Risk',
+                    ['ROM Image', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'ROM Image', np.nan, 'Moderate Risk',
                      'Retain', 'Format Name']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with name, case match')
+        self.assertEqual(expected, result, 'Problem with name, case match')
 
     def test_name_not_case(self):
         """
@@ -54,11 +54,11 @@ class MyTestCase(unittest.TestCase):
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['batch script', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'Batch Script',
                      'https://www.nationalarchives.gov.uk/pronom/x-fmt/413', 'Moderate Risk', 'Retain', 'Format Name'],
-                    ['Rom image', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'ROM Image', np.NaN, 'Moderate Risk',
+                    ['Rom image', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'ROM Image', np.nan, 'Moderate Risk',
                      'Retain', 'Format Name']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with name, case does not match')
+        self.assertEqual(expected, result, 'Problem with name, case does not match')
 
     def test_name_version_case(self):
         """
@@ -80,11 +80,11 @@ class MyTestCase(unittest.TestCase):
                      'https://www.nationalarchives.gov.uk/pronom/x-fmt/115', 'Moderate Risk',
                      'Transform to CSV or XLSX', 'Format Name'],
                     ['Avid Pro Tools Session', '5.1-6.9', 'NO VALUE', 'NO VALUE',
-                     'Avid Pro Tools Session 5.1-6.9', np.NaN, 'High Risk', 'Transform to WAV if possible',
+                     'Avid Pro Tools Session 5.1-6.9', np.nan, 'High Risk', 'Transform to WAV if possible',
                      'Format Name']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with name and version, case match')
+        self.assertEqual(expected, result, 'Problem with name and version, case match')
 
     def test_name_version_not_case(self):
         """
@@ -106,10 +106,10 @@ class MyTestCase(unittest.TestCase):
                      'https://www.nationalarchives.gov.uk/pronom/x-fmt/115', 'Moderate Risk',
                      'Transform to CSV or XLSX', 'Format Name'],
                     ['microsoft ACCESS', '2016', 'NO VALUE', 'NO VALUE', 'Microsoft Access 2016',
-                     np.NaN, 'Moderate Risk', 'Transform to CSV', 'Format Name']]
+                     np.nan, 'Moderate Risk', 'Transform to CSV', 'Format Name']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with name and version, case does not match')
+        self.assertEqual(expected, result, 'Problem with name and version, case does not match')
 
     def test_no_match(self):
         """
@@ -127,13 +127,13 @@ class MyTestCase(unittest.TestCase):
         # Creates a list with the expected result.
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
-                    ['New Format', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'No Match', np.NaN, 'No Match', np.NaN,
+                    ['New Format', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'No Match', np.nan, 'No Match', np.nan,
                      'No NARA Match'],
-                    ['Unknown Binary', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'No Match', np.NaN,
-                     'No Match', np.NaN, 'No NARA Match']]
+                    ['Unknown Binary', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'No Match', np.nan,
+                     'No Match', np.nan, 'No NARA Match']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with no matches')
+        self.assertEqual(expected, result, 'Problem with no matches')
 
     def test_puid_multiple(self):
         """
@@ -164,7 +164,7 @@ class MyTestCase(unittest.TestCase):
                      'Further research is required, possibly transform to PDF, or retain as OXPS', 'PRONOM']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with PUID, multiple matches')
+        self.assertEqual(expected, result, 'Problem with PUID, multiple matches')
 
     def test_puid_name(self):
         """
@@ -190,7 +190,7 @@ class MyTestCase(unittest.TestCase):
                      'Low Risk', 'Retain', 'PRONOM and Name']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with PUID and Name')
+        self.assertEqual(expected, result, 'Problem with PUID and Name')
 
     def test_puid_no_match(self):
         """
@@ -209,10 +209,10 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['Cascading Style Sheets', '2', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/000',
-                     'No Match', np.NaN, 'No Match', np.NaN, 'No NARA Match'],
+                     'No Match', np.nan, 'No Match', np.nan, 'No NARA Match'],
                     ['Comma Separated Values', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM', 'x-fmt/000',
-                     'No Match', np.NaN, 'No Match', np.NaN, 'No NARA Match']]
-        self.assertEqual(result, expected, 'Problem with PUID, no matches')
+                     'No Match', np.nan, 'No Match', np.nan, 'No NARA Match']]
+        self.assertEqual(expected, result, 'Problem with PUID, no matches')
 
     def test_puid_single(self):
         """
@@ -237,7 +237,7 @@ class MyTestCase(unittest.TestCase):
                      'Low Risk', 'Retain', 'PRONOM']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with PUID, single match')
+        self.assertEqual(expected, result, 'Problem with PUID, single match')
 
     def test_puid_version(self):
         """
@@ -262,7 +262,7 @@ class MyTestCase(unittest.TestCase):
                      'Low Risk', 'Retain', 'PRONOM and Version']]
 
         # Compares the results. assertEqual prints "OK" or the differences between the two lists.
-        self.assertEqual(result, expected, 'Problem with PUID and Version')
+        self.assertEqual(expected, result, 'Problem with PUID and Version')
 
 
 if __name__ == '__main__':
