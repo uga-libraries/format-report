@@ -48,6 +48,7 @@ Format type is based on MIME type and format name is based on PRONOM, with local
 
 1. Run the update_standardization.py script to generate a report (new_formats.txt) of formats that do not have standardization rules. 
    The script has one argument, report_folder, which is the path to archive_reports on your local machine.
+   It will automatically skip any other files in that folder, like the NARA CSV or usage report.
 
 
 2. Copy the contents of new_formats.txt to the Format_Name column of standardize_formats.csv in this repo.
