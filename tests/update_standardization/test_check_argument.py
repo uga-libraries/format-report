@@ -1,57 +1,74 @@
-"""
-Tests for the function check_argument(),
-which verifies the required argument is present and is a valid path,
-and returns the path for report_folder and the error message (if any).
-
-For input, tests use a list with argument values. In production, this would be the contents of sys.argv.
-"""
-
 import os
-import sys
 import unittest
 from update_standardization import check_argument
 
 
 class MyTestCase(unittest.TestCase):
 
-    def test_report_correct(self):
-        """
-        Test for when the required argument report_folder is present and a valid path.
-        """
+    def setUp(self):
+        """Variables for valid arguments used in multiple tests"""
+        self.report = os.path.join(os.getcwd(), "reports_new_formats")
+        self.standard = os.path.join(os.getcwd(), "standardize_formats.csv")
+
+    def test_correct(self):
+        """Test for when both required arguments are present and valid."""
         # Makes the variable used for function input and runs the function being tested.
-        sys_argv = [os.path.join(sys.path[1], "update_standardization.py"), "reports_new_formats"]
-        report_folder, error_message = check_argument(sys_argv)
+        arg_list = ["update_standardization.py", self.report, self.standard]
+        report_folder, standardize_formats, error_list = check_argument(arg_list)
 
-        # Tests that the value of report_folder is correct.
-        expected = "reports_new_formats"
-        self.assertEqual(report_folder, expected, "Problem with report: correct, report path")
+        # Tests that each of the returned values is correct.
+        self.assertEqual(self.report, report_folder, "Problem with correct, report_folder")
+        self.assertEqual(self.standard, standardize_formats, "Problem with correct, standardize_formats")
+        self.assertEqual([], error_list, "Problem with correct, error_list")
 
-        # Tests that the value of error_message is correct.
-        self.assertEqual(error_message, None, "Problem with report: correct, error message")
-
-    def test_report_missing(self):
-        """
-        Test for when the required argument report_folder is not present.
-        """
+    def test_too_few(self):
+        """Test for when both the required arguments are not present."""
         # Makes the variable used for function input and runs the function being tested.
-        sys_argv = [os.path.join(sys.path[1], "update_standardization.py")]
-        report_folder, error_message = check_argument(sys_argv)
+        arg_list = ["update_standardization.py"]
+        report_folder, standardize_formats, error_list = check_argument(arg_list)
 
-        # Tests that the value of error_message is correct.
-        expected = "Required argument report_folder is missing"
-        self.assertEqual(error_message, expected, "Problem with report: missing")
+        # Tests that each of the returned values is correct.
+        self.assertEqual(None, report_folder, "Problem with too_few, report_folder")
+        self.assertEqual(None, standardize_formats, "Problem with too_few, standardize_formats")
+        self.assertEqual(["Not the expected number of arguments, report_folder and standard_csv"],
+                         error_list, "Problem with too_few, error_list")
 
-    def test_report_path_error(self):
-        """
-        Test for when the required argument report_folder is present but not a valid path.
-        """
+    def test_too_many(self):
+        """Test for when more than the required arguments are present."""
         # Makes the variable used for function input and runs the function being tested.
-        sys_argv = [os.path.join(sys.path[1], "update_standardization.py"), "reports_error"]
-        report_folder, error_message = check_argument(sys_argv)
+        arg_list = ["update_standardization.py", self.report, self.standard, "extra"]
+        report_folder, standardize_formats, error_list = check_argument(arg_list)
 
-        # Tests that the value of error_message is correct.
-        expected = "Report folder 'reports_error' does not exist"
-        self.assertEqual(error_message, expected, "Problem with report: path error")
+        # Tests that each of the returned values is correct.
+        self.assertEqual(None, report_folder, "Problem with too_many, report_folder")
+        self.assertEqual(None, standardize_formats, "Problem with too_many, standardize_formats")
+        self.assertEqual(["Not the expected number of arguments, report_folder and standard_csv"],
+                         error_list, "Problem with too_many, error_list")
+
+    def test_name_error(self):
+        """Test for when the required arguments are present but the second is to to standard_formats.csv."""
+        # Makes the variable used for function input and runs the function being tested.
+        standardize = os.path.join(os.getcwd(), "standardize_error.csv")
+        arg_list = ["update_standardization.py", self.report, standardize]
+        report_folder, standardize_formats, error_list = check_argument(arg_list)
+
+        # Tests that each of the returned values is correct.
+        self.assertEqual(self.report, report_folder, "Problem with name_error, report_folder")
+        self.assertEqual(None, standardize_formats, "Problem with name_error, standardize_formats")
+        self.assertEqual([f"Standardize format '{standardize}' is not the path to standardize_format.csv"],
+                         error_list, "Problem with name_error, error_list")
+
+    def test_path_error(self):
+        """Test for when the required arguments are present but not valid path."""
+        # Makes the variable used for function input and runs the function being tested.
+        arg_list = ["update_standardization.py", "report_error", "csv_error"]
+        report_folder, standardize_formats, error_list = check_argument(arg_list)
+
+        # Tests that each of the returned values is correct.
+        self.assertEqual(None, report_folder, "Problem with path_error, report_folder")
+        self.assertEqual(None, standardize_formats, "Problem with path_error, standardize_formats")
+        self.assertEqual(["Report folder 'report_error' does not exist", "Standardize format 'csv_error' does not exist"],
+                         error_list, "Problem with path_error, error_list")
 
 
 if __name__ == '__main__':
