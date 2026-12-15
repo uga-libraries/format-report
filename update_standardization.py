@@ -7,6 +7,7 @@ before merging and analyzing the ARCHive group format archive_reports.
 
 Parameters:
     report_folder : the path to the folder which contains ARCHive's group file format reports
+    standard_csv : the path to the file standardize_format.csv, which is in the script repository
 
 Returns:
       File new_formats.txt, saved to the report_folder, that contains every new format name
@@ -18,32 +19,41 @@ import os
 import sys
 
 
-def check_argument(argument_list):
-    """Check that the required argument report_folder is present and correct
+def check_argument(arg_list):
+    """Check that the required arguments report_folder and standard_csv are present and correct
 
     Parameters:
-        argument_list : list from sys.argv, with the script arguments
+        arg_list : list from sys.argv, with the script arguments
 
     Returns:
         report_path : path to the report_path, if provided, or None
-        error : string with the error message, if any, or None
+        csv_path : path to the standard_csv, if provided, or None
+        error : list with the error messages, if any, or None
     """
 
     # Makes variables with default values to store the results of the function.
     report_path = None
-    error = None
+    csv_path = None
+    errors = []
 
-    # Verifies that the required argument (report_folder) is present,
-    # and if it is present that it is a valid directory.
-    if len(argument_list) > 1:
-        report_path = argument_list[1]
-        if not os.path.exists(report_path):
-            error = f"Report folder '{report_path}' does not exist"
+    # Verifies that the required arguments are present, and if present are valid directories.
+    if len(arg_list) == 3:
+        if os.path.exists(arg_list[1]):
+            report_path = arg_list[1]
+        else:
+            errors.append(f"Report folder '{arg_list[1]}' does not exist")
+        if os.path.exists(arg_list[2]):
+            if arg_list[2].endswith('standardize_formats.csv'):
+                csv_path = arg_list[2]
+            else:
+                errors.append(f"Standardize format '{arg_list[2]}' is not the path to standardize_format.csv")
+        else:
+            errors.append(f"Standardize format '{arg_list[2]}' does not exist")
     else:
-        error = "Required argument report_folder is missing"
+        errors.append("Not the expected number of arguments, report_folder and standard_csv")
 
     # Returns the results.
-    return report_path, error
+    return report_path, csv_path, errors
 
 
 def format_check(report_folder_path):
@@ -77,7 +87,7 @@ def format_check(report_folder_path):
                 except IndexError:
                     continue
                 if format_name not in formats_dictionary:
-                    match_status = in_standard(format_name)
+                    match_status = in_standard(report_folder_path, format_name)
                     formats_dictionary[format_name] = match_status
 
     return formats_dictionary
@@ -153,11 +163,11 @@ def new_formats_txt(format_matches, report_folder_path):
 if __name__ == '__main__':
 
     # Verifies the required argument is present and the path is valid.
-    # If there was an error, prints the error and exits the script.
-    report_folder, error_message = check_argument(sys.argv)
-    if error_message:
-        print(error_message)
-        print("Script usage: python path/update_standardization.py report_folder")
+    # If there was an error, prints the error(s) and exits the script.
+    report_folder, standardize_formats, error_list = check_argument(sys.argv)
+    if len(error_list) != 0:
+        for error in error_list:
+            print(error)
         sys.exit(1)
 
     # Increases the size of csv fields to handle long AIP lists.
