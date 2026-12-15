@@ -59,7 +59,14 @@ Format type is based on MIME type and format name is based on PRONOM, with local
    and record that in the appropriate columns of standardize_formats.csv.
 
 
-4. Open standardize_formats.csv in a spreadsheet program and sort alphabetically by Format_Name.
+4. Open standardize_formats.csv in a spreadsheet program
+   * Check for standardized format names assigned to multiple types.
+     * Copy the two columns to another sheet.
+     * Remove duplicates across both columns.
+     * Highlight duplicates remaining in format names.
+     * A few are purposefully in multiple types (e.g., can be audio or visual)
+   * Sort alphabetically by standardized format name and scan for more to combine. 
+   * Sort alphabetically by Format_Name and save.
 
 
 5. Move new_formats.txt to the Format Analysis folder in Teams for this year, as a record of new formats. 
