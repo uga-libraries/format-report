@@ -56,7 +56,7 @@ class MyTestCase(unittest.TestCase):
         self.assertEqual(None, report_folder, "Problem with too_few, report path")
         self.assertEqual(None, nara_csv, "Problem with too_few, nara path")
         self.assertEqual(None, standardize_csv, "Problem with too_few, standardize path")
-        self.assertEqual(['Not the expected number of arguments, report_folder and nara_csv and standard_csv'],
+        self.assertEqual(['Not the expected number of arguments, report_folder and nara_csv and standardize_csv'],
                          errors_list, "Problem with too_few, errors list")
 
     def test_too_many(self):
@@ -69,7 +69,7 @@ class MyTestCase(unittest.TestCase):
         self.assertEqual(None, report_folder, "Problem with too_many, report path")
         self.assertEqual(None, nara_csv, "Problem with too_many, nara path")
         self.assertEqual(None, standardize_csv, "Problem with too_many, standardize path")
-        self.assertEqual(['Not the expected number of arguments, report_folder and nara_csv and standard_csv'],
+        self.assertEqual(['Not the expected number of arguments, report_folder and nara_csv and standardize_csv'],
                          errors_list, "Problem with too_many, errors list")
 
 
