@@ -3,6 +3,7 @@
 Parameters:
     report_folder : the path to the folder which contains ARCHive's group file format reports and usage report (all CSVs)
     nara_csv : the path to NARA's Digital Preservation Plan spreadsheet (CSV)
+    standard_csv : the path to the file standardize_format.csv, which is in the script repository
 
 Returns:
 
@@ -210,7 +211,7 @@ def collection_from_aip(aip_id, group):
 
 
 def check_arguments(argument_list):
-    """Check the required arguments report_folder and nara_csv are present and correct
+    """Check the required arguments report_folder, nara_csv, and standard_csv are present and correct
 
     Parameters:
         argument_list : list from sys.argv with the script parameters
@@ -218,34 +219,41 @@ def check_arguments(argument_list):
     Returns:
         report_path : the path to the folder which contains ARCHive's group file format reports and usage report, or None
         nara_path : the path to NARA's Digital Preservation Plan spreadsheet, or None
+        standardize_path : the path to standardize_formats.csv, or None
         errors : the list of errors encountered, if any, or an empty list
     """
 
     # Makes variables with default values to store the results of the function.
     report_path = None
     nara_path = None
+    standardize_path = None
     errors = []
 
-    # Verifies that the first required argument (report_folder) is present,
-    # and if it is present that it is a valid directory.
-    if len(argument_list) > 1:
-        report_path = argument_list[1]
-        if not os.path.exists(report_path):
-            errors.append(f"Report folder '{report_path}' does not exist")
+    # Verifies that the required arguments are all present, and if so, are valid directories.
+    if len(argument_list) == 4:
+        if os.path.exists(argument_list[1]):
+            report_path = argument_list[1]
+        else:
+            errors.append(f"Report folder '{argument_list[1]}' does not exist")
+        if os.path.exists(argument_list[2]):
+            if argument_list[2].startswith("NARA_PreservationActionPlan"):
+                nara_path = argument_list[2]
+            else:
+                errors.append(f"NARA CSV '{argument_list[2]}' is not the path to NARA_PreservationActionPlan")
+        else:
+            errors.append(f"NARA CSV '{argument_list[2]}' does not exist")
+        if os.path.exists(argument_list[3]):
+            if argument_list[3].endswith('standardize_formats.csv'):
+                standardize_path = argument_list[3]
+            else:
+                errors.append(f"Standardize CSV '{argument_list[3]}' is not the path to standardize_format.csv")
+        else:
+            errors.append(f"Standardize CSV '{argument_list[3]}' does not exist")
     else:
-        errors.append("Required argument report_folder is missing")
-
-    # Verifies that the second required argument (nara_csv) is present,
-    # and if it is present that it is a valid directory.
-    if len(argument_list) > 2:
-        nara_path = argument_list[2]
-        if not os.path.exists(nara_path):
-            errors.append(f"NARA CSV '{nara_path}' does not exist")
-    else:
-        errors.append("Required argument nara_csv is missing")
+        errors.append("Not the expected number of arguments, report_folder and nara_csv and standard_csv")
 
     # Returns the results.
-    return report_path, nara_path, errors
+    return report_path, nara_path, standardize_path, errors
 
 
 def csv_to_dataframe(csv_file):
@@ -589,7 +597,7 @@ if __name__ == '__main__':
 
     # Verifies the required argument is present and the path is valid.
     # If there was an error, prints the error and exits the script.
-    report_folder, nara_csv, errors_list = check_arguments(sys.argv)
+    report_folder, nara_csv, standardize_csv, errors_list = check_arguments(sys.argv)
     if len(errors_list) > 0:
         for error in errors_list:
             print(error)
