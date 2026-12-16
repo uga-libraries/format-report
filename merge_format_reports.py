@@ -161,8 +161,15 @@ def collection_from_aip(aip_id, group):
     # Digital Library of Georgia managing content for Map and Government Information Library
     elif group == "dlg-magil":
         try:
-            coll_regex = re.match("^([a-z]+_[a-z]+)_", aip_id)
-            return coll_regex.group(1)
+            # Georgia Government Publications
+            if aip_id.startswith(('dlg_ggpd', 'i-ga-', 'i-z1223', 's-ga-', 'y-ga-', 'y-ha-b321')):
+                return "dlg_ggpd"
+
+            # All other collections
+            else:
+                coll_regex = re.match("^([a-z]+_[a-z]+)_", aip_id)
+                return coll_regex.group(1)
+
         except AttributeError:
             raise AttributeError
 

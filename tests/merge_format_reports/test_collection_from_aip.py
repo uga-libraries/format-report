@@ -138,6 +138,33 @@ class MyTestCase(unittest.TestCase):
         with self.assertRaises(AttributeError):
             collection_from_aip('error_123', 'dlg-hargrett')
 
+    def test_dlg_magil_ggpd(self):
+        """Tests for the pattern: starts with one of the strings indicating dlg_ggpd"""
+
+        # Starts with dlg_ggpd
+        collection_id = collection_from_aip('dlg_ggpd_1159899046_2026-01', 'dlg-magil')
+        self.assertEqual('dlg_ggpd', collection_id, "Problem with dlg-magil_ggpd, dlg_ggpd")
+
+        # Starts with i-ga-
+        collection_id = collection_from_aip('i-ga-ba200-b-pp1-bf5', 'dlg-magil')
+        self.assertEqual('dlg_ggpd', collection_id, "Problem with dlg-magil_ggpd, i-ga-")
+
+        # Starts with i-z1223
+        collection_id = collection_from_aip('i-z1223-p5-b-pg4-bg46-b9', 'dlg-magil')
+        self.assertEqual('dlg_ggpd', collection_id, "Problem with dlg-magil_ggpd, i-z1223")
+
+        # Starts with s-ga-
+        collection_id = collection_from_aip('s-ga-ba300-pf5-bm1-b2009', 'dlg-magil')
+        self.assertEqual('dlg_ggpd', collection_id, "Problem with dlg-magil_ggpd, s-ga-")
+
+        # Starts with y-ga-
+        collection_id = collection_from_aip('y-ga-ba250-b-pa1', 'dlg-magil')
+        self.assertEqual('dlg_ggpd', collection_id, "Problem with dlg-magil_ggpd, y-ga-")
+
+        # Starts with y-ha-b321
+        collection_id = collection_from_aip('y-ha-b321-b-pg3', 'dlg-magil')
+        self.assertEqual('dlg_ggpd', collection_id, "Problem with dlg-magil_ggpd, y-ha-b321")
+
     def test_dlg_magil_general(self):
         """Test for the pattern: letters and one underscore before the second underscore"""
         collection_id = collection_from_aip('dlg_sanb_abbeville-1913', 'dlg-magil')
