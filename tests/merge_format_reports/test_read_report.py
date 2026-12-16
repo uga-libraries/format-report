@@ -8,7 +8,8 @@ class MyTestCase(unittest.TestCase):
     def test_read_report(self):
         """Test for reading a report correctly"""
         # Runs the function being tested.
-        aip_report_list, group_report_list = read_report(os.path.join('read_report', 'file_formats_hargrett.csv'))
+        aip_report_list, group_report_list = read_report(os.path.join('read_report', 'file_formats_hargrett.csv'),
+                                                         'standardize_formats.csv')
 
         # Tests that the aip_report_list contains the correct information.
         expected_aip = [['hargrett', 'harg-ms3786', 'harg-ms3786er0001', 'image', 'JPEG',
