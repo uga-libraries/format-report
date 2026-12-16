@@ -7,7 +7,7 @@ class MyTestCase(unittest.TestCase):
     def test_identification_error(self):
         """Test for when the format is an identification error"""
         # Runs the function being tested.
-        format_standard, format_type = standardize_format('ERROR: cannot read file path\\file.ext.')
+        format_standard, format_type = standardize_format('ERROR: cannot read path\\file', 'standardize_formats.csv')
 
         # Checks the value of format_standard is correct.
         self.assertEqual('IDENTIFICATION ERROR', format_standard, "Problem with identification_error, format_standard")
@@ -18,7 +18,7 @@ class MyTestCase(unittest.TestCase):
     def test_match_case(self):
         """Test for when the format in the CSV and matches the case exactly"""
         # Runs the function being tested.
-        format_standard, format_type = standardize_format('DV')
+        format_standard, format_type = standardize_format('DV', 'standardize_formats.csv')
 
         # Checks the value of format_standard is correct.
         self.assertEqual('Digital Video', format_standard, "Problem with match_case, format_standard")
@@ -29,7 +29,7 @@ class MyTestCase(unittest.TestCase):
     def test_match_case_insensitive(self):
         """Test for when the format is in the CSV but does not match the case (still a match)"""
         # Runs the function being tested.
-        format_standard, format_type = standardize_format('jpeg Exif')
+        format_standard, format_type = standardize_format('jpeg Exif', 'standardize_formats.csv')
 
         # Checks the value of format_standard is correct.
         self.assertEqual('JPEG', format_standard, "Problem with match_case_insensitive, format_standard")
@@ -40,7 +40,7 @@ class MyTestCase(unittest.TestCase):
     def test_no_match(self):
         """Test for when the format is not in the CS, which quits the script"""
         with self.assertRaises(SystemExit):
-            standardize_format('new format')
+            standardize_format('new format', 'standardize_formats.csv')
 
 
 if __name__ == '__main__':
