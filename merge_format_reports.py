@@ -601,7 +601,6 @@ if __name__ == '__main__':
     if len(errors_list) > 0:
         for error in errors_list:
             print(error)
-        print("Script usage: python path/merge_format_reports.py report_folder nara_csv")
         sys.exit(1)
 
     # Increases the size of CSV fields to handle long AIP lists.
