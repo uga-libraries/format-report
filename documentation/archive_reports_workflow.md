@@ -77,8 +77,9 @@ In this step, combine format data from all the ARCHive groups into one spreadshe
 and add collections, standardized format type and name, and NARA preservation information.
 
 1. Run the merge_format_reports.py script to generate two spreadsheets with combined format data. 
-   The script has two arguments, report_folder, which is the path to archive_reports, 
-   and nara_csv, which is the path to NARA's Digital Preservation Plan Spreadsheet. Script outputs:
+   The script has three arguments, report_folder, which is the path to archive_reports, 
+   nara_csv, which is the path to NARA's Digital Preservation Plan Spreadsheet,
+   and standardize_csv, which is the path to standardize_formats.csv in the scrit repo. Script outputs:
    - archive_formats_by_aip_YYYYMM.csv has collection information
    - archive_formats_by_group_YYYYMM.csv has file counts and size in GB
    - Both reports have format information and NARA preservation information.
