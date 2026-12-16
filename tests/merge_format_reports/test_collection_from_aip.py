@@ -5,131 +5,123 @@ from merge_format_reports import collection_from_aip
 class MyTestCase(unittest.TestCase):
 
     def test_bmac_peabody(self):
-        """Test for an AIP ID that matches the pattern: 6th character (after bmac_) is a number"""
+        """Test for the pattern: character after bmac_ is a number"""
         collection_id = collection_from_aip('bmac_2000032edt-1-arch', 'bmac')
-        self.assertEqual('peabody', collection_id, "Problem with bmac: peabody")
+        self.assertEqual('peabody', collection_id, "Problem with bmac_peabody")
 
     def test_bmac_har_ms(self):
-        """Test for an AIP ID that matches the pattern: starts with har-ms"""
+        """Test for the pattern: starts with har-ms"""
         collection_id = collection_from_aip('har-ms4063_0011', 'bmac')
-        self.assertEqual('har-ms4063', collection_id, "Problem with bmac: har-ms")
+        self.assertEqual('har-ms4063', collection_id, "Problem with bmac_har-ms")
 
     def test_bmac_bmac_wsbn(self):
-        """Test for an AIP ID that matches the pattern: starts with bmac_bmac_wsbn"""
+        """Test for the pattern: starts with bmac_bmac_wsbn"""
         collection_id = collection_from_aip('bmac_bmac_wsbn_0877', 'bmac')
-        self.assertEqual('wsbn', collection_id, "Problem with bmac: bmac_wsbn")
+        self.assertEqual('wsbn', collection_id, "Problem with bmac_bmac_wsbn")
 
     def test_bmac_wrdw(self):
-        """Test for an AIP ID that matches the pattern: starts with bmac_wrdw_"""
+        """Test for the pattern: starts with bmac_wrdw_"""
         collection_id = collection_from_aip('bmac_wrdw_0007', 'bmac')
-        self.assertEqual('wrdw-video', collection_id, "Problem with bmac: wrdw")
+        self.assertEqual('wrdw-video', collection_id, "Problem with bmac_wrdw")
 
     def test_bmac_wsbn_three(self):
-        """Test for an AIP ID that matches the pattern: starts with bmac_wsbn3"""
+        """Test for the pattern: starts with bmac_wsbn3"""
         collection_id = collection_from_aip('bmac_wsbn39015', 'bmac')
-        self.assertEqual('wsbn', collection_id, "Problem with bmac: wsbn3")
+        self.assertEqual('wsbn', collection_id, "Problem with bmac_wsbn3")
 
     def test_bmac_walb(self):
-        """Test for an AIP ID that matches the pattern: starts with bmac_walb"""
+        """Test for the pattern: starts with bmac_walb"""
         collection_id = collection_from_aip('bmac_walb_0421', 'bmac')
-        self.assertEqual('walb', collection_id, "Problem with bmac: walb")
+        self.assertEqual('walb', collection_id, "Problem with bmac_walb")
 
     def test_bmac_walb_video(self):
-        """Test for an AIP ID that matches the pattern: starts with bmac_walb-video"""
+        """Test for the pattern: starts with bmac_walb-video"""
         collection_id = collection_from_aip('bmac_walb-video_0134', 'bmac')
-        self.assertEqual('walb', collection_id, "Problem with bmac: walb-video")
+        self.assertEqual('walb', collection_id, "Problem with bmac_walb-video")
 
-    def test_bmac_general1(self):
-        """Test for an AIP ID that matches the pattern: letters, numbers, and dashes between 'bmac_' and '_'
-        This collection ID is letters only"""
+    def test_bmac_general(self):
+        """Tests for the pattern: letters, numbers, and dashes between 'bmac_' and '_'"""
+
+        # This collection ID is letters only
         collection_id = collection_from_aip('bmac_artrosen_0138_01', 'bmac')
-        self.assertEqual('artrosen', collection_id, "Problem with bmac: general1 ")
+        self.assertEqual('artrosen', collection_id, "Problem with bmac_general, letters")
 
-    def test_bmac_general2(self):
-        """Test for an AIP ID that matches the pattern: letters, numbers, and dashes between 'bmac_' and '_'
-        This collection ID is letters and a dash"""
+        # This collection ID is letters and a dash
         collection_id = collection_from_aip('bmac_hm-bennettk_0001', 'bmac')
-        self.assertEqual('hm-bennettk', collection_id, "Problem with bmac: general 2")
+        self.assertEqual('hm-bennettk', collection_id, "Problem with bmac_general, letters and dash")
 
-    def test_bmac_general3(self):
-        """Test for an AIP ID that matches the pattern: letters, numbers, and dashes between 'bmac_' and '_'
-        This collection ID is letters, numbers, and dashes"""
+        # This collection ID is letters, numbers, and dashes
         collection_id = collection_from_aip('bmac_har-ua12-002_005', 'bmac')
-        self.assertEqual('har-ua12-002', collection_id, "Problem with bmac: general 3")
+        self.assertEqual('har-ua12-002', collection_id, "Problem with bmac_general, letters and numbers and dash")
 
     def test_bmac_error(self):
-        """Test for an AIP ID that does not match any patterns and raises an AttributeError"""
+        """Test for an AIP ID that does not match any bmac patterns and raises an AttributeError"""
         with self.assertRaises(AttributeError):
             collection_from_aip('error_123', 'bmac')
 
     def test_dlg_turningpoint_ahc0062f_001(self):
         """Test for an AIP ID that is equal to dlg_turningpoint_ahc0062f-001"""
         collection_id = collection_from_aip('dlg_turningpoint_ahc0062f-001', 'dlg')
-        self.assertEqual('geh_ahc-mss820f', collection_id, "Problem with dlg: turningpoint_ahc0062f_001")
+        self.assertEqual('geh_ahc-mss820f', collection_id, "Problem with dlg_turningpoint_ahc0062f_001")
 
     def test_dlg_turningpoint_ahc_v(self):
-        """Test for an AIP ID that matches the pattern: starts with turningpoint_ahc and has v"""
+        """Test for the pattern: starts with turningpoint_ahc and has v"""
         collection_id = collection_from_aip('dlg_turningpoint_ahc0198v-001', 'dlg')
-        self.assertEqual('geh_ahc-vis198', collection_id, "Problem with dlg: turningpoint_ahc_v")
+        self.assertEqual('geh_ahc-vis198', collection_id, "Problem with dlg_turningpoint_ahc_v")
 
     def test_dlg_turningpoint_ahc_letter(self):
-        """Test for an AIP ID that matches the pattern: starts with turningpoint_ahc and has a letter but not v"""
+        """Test for the pattern: starts with turningpoint_ahc and has a letter but not v"""
         collection_id = collection_from_aip('dlg_turningpoint_ahc0101f-001', 'dlg')
-        self.assertEqual('geh_ahc-mss101f', collection_id, "Problem with dlg: turningpoint_ahc")
+        self.assertEqual('geh_ahc-mss101f', collection_id, "Problem with dlg_turningpoint_ahc")
 
     def test_dlg_turningpoint_ahc(self):
-        """Test for an AIP ID that matches the pattern: starts with turningpoint_ahc and has no additional letter"""
+        """Test for the pattern: starts with turningpoint_ahc and has no additional letter"""
         collection_id = collection_from_aip('dlg_turningpoint_ahc0011-001-008', 'dlg')
-        self.assertEqual('geh_ahc-mss11', collection_id, "Problem with dlg: turningpoint_ahc")
+        self.assertEqual('geh_ahc-mss11', collection_id, "Problem with dlg_turningpoint_ahc")
 
     def test_dlg_turningpoint_ghs_bs(self):
-        """Test for an AIP ID that matches the pattern: starts with turningpoint_ghs and bs"""
+        """Test for the pattern: starts with turningpoint_ghs and bs"""
         collection_id = collection_from_aip('dlg_turningpoint_ghs1361bs-001', 'dlg')
-        self.assertEqual('g-hi_ms1361-bs', collection_id, "Problem with dlg: turningpoint_ghs_bs")
+        self.assertEqual('g-hi_ms1361-bs', collection_id, "Problem with dlg_turningpoint_ghs_bs")
 
     def test_dlg_turningpoint_ghs(self):
-        """Test for an AIP ID that matches the pattern: starts with turningpoint_ghs and no bs"""
+        """Test for the pattern: starts with turningpoint_ghs and no bs"""
         collection_id = collection_from_aip('dlg_turningpoint_ghs0002-001', 'dlg')
-        self.assertEqual('g-hi_ms0002', collection_id, "Problem with dlg: turningpoint_ghs")
+        self.assertEqual('g-hi_ms0002', collection_id, "Problem with dlg_turningpoint_ghs")
 
     def test_dlg_turningpoint_harg(self):
-        """Test for an AIP ID that matches the pattern: starts with turningpoint_harg"""
+        """Test for the pattern: starts with turningpoint_harg"""
         collection_id = collection_from_aip('dlg_turningpoint_harg0015-001-002', 'dlg')
-        self.assertEqual('guan_ms15', collection_id, "Problem with dlg: turningpoint_harg")
+        self.assertEqual('guan_ms15', collection_id, "Problem with dlg_turningpoint_harg")
 
     def test_dlg_batch_gu(self):
-        """Test for an AIP ID that matches the pattern: starts with batch_gu"""
+        """Test for the pattern: starts with batch_gu"""
         collection_id = collection_from_aip('batch_gua_athensgazette_archival', 'dlg')
-        self.assertEqual('dlg_ghn', collection_id, "Problem with dlg: batch_gu")
+        self.assertEqual('dlg_ghn', collection_id, "Problem with dlg_batch_gu")
 
     def test_dlg_ugalaw(self):
-        """Test for an AIP ID that matches the pattern: starts with ugalaw_lspc"""
+        """Test for the pattern: starts with ugalaw_lspc"""
         collection_id = collection_from_aip('ugalaw_lspc-fy21-22subgrant', 'dlg')
-        self.assertEqual('ugalaw_lspc', collection_id, "Problem with dlg: ugalaw")
+        self.assertEqual('ugalaw_lspc', collection_id, "Problem with dlg_ugalaw")
 
-    def test_dlg_general1(self):
-        """Test for an AIP ID that matches the pattern:
-        letters, numbers, dashes, and one underscore before the second underscore
-        This collection ID is just letters and the underscore"""
+    def test_dlg_general(self):
+        """Tests for the pattern: letters, numbers, dashes, and underscore before an underscore"""
+
+        # This collection ID is just letters and the underscore
         collection_id = collection_from_aip('aarl_afpc_adamscarlton20171104', 'dlg')
-        self.assertEqual('aarl_afpc', collection_id, "Problem with dlg: general 1")
+        self.assertEqual('aarl_afpc', collection_id, "Problem with dlg_general, letters and underscore")
 
-    def test_dlg_general2(self):
-        """Test for an AIP ID that matches the pattern:
-        letters, numbers, dashes, and one underscore before the second underscore
-        This collection ID is letters, a number and the underscore"""
+        # This collection ID is letters, a number and the underscore
         collection_id = collection_from_aip('c8y_gac_gac006', 'dlg')
-        self.assertEqual('c8y_gac', collection_id, "Problem with dlg: general 2")
+        self.assertEqual('c8y_gac', collection_id, "Problem with dlg_general, letters and number and underscore")
 
-    def test_dlg_general3(self):
-        """Test for an AIP ID that matches the pattern:
-        letters, numbers, dashes, and one underscore before the second underscore
-        This collection ID is letters, a dash and the underscore."""
+        # This collection ID is letters, a dash and the underscore
         collection_id = collection_from_aip('eccca_aafp-ec_ecaaam-006', 'dlg')
-        self.assertEqual('eccca_aafp-ec', collection_id, "Problem with dlg: general 3")
+        self.assertEqual('eccca_aafp-ec', collection_id, "Problem with dlg_general, letters and dash and underscore")
 
     def test_dlg_error(self):
-        """Tests for AIP IDs that does not match any patterns and raises an AttributeError"""
+        """Tests for AIP IDs that does not match any dlg pattern::s and raises an AttributeError"""
+
         with self.assertRaises(AttributeError):
             collection_from_aip('dlg_turningpoint_error_0001', 'dlg')
 
@@ -137,81 +129,78 @@ class MyTestCase(unittest.TestCase):
             collection_from_aip('error_123', 'dlg')
 
     def test_dlg_hargrett_general(self):
-        """test for an AIP ID that matches the pattern:
-        3-4 letters, and underscore, and 4 letters, numbers and/or dashes before a second underscore"""
+        """Test for the pattern: 3-4 letters, underscore, and 4 letters, numbers and/or dashes before a second underscore"""
         collection_id = collection_from_aip('guan_1170_harg1170-070-026', 'dlg-hargrett')
-        self.assertEqual('guan_1170', collection_id, "Problem with dlg-hargrett: general")
+        self.assertEqual('guan_1170', collection_id, "Problem with dlg-hargrett_general")
 
     def test_dlg_hargrett_error(self):
-        """Test for an AIP ID that does not match the pattern and raises an AttributeError"""
+        """Test for an AIP ID that does not match the dlg_hargrett pattern and raises an AttributeError"""
         with self.assertRaises(AttributeError):
             collection_from_aip('error_123', 'dlg-hargrett')
 
     def test_dlg_magil_general(self):
-        """Test for an AIP ID that matches the pattern: letters and one underscore before the second underscore"""
+        """Test for the pattern: letters and one underscore before the second underscore"""
         collection_id = collection_from_aip('dlg_sanb_abbeville-1913', 'dlg-magil')
-        self.assertEqual('dlg_sanb', collection_id, "Problem with dlg-magil: general")
+        self.assertEqual('dlg_sanb', collection_id, "Problem with dlg-magil_general")
 
     def test_dlg_magil_error(self):
-        """Test for an AIP ID that does not match the pattern and raises an AttributeError"""
+        """Test for an AIP ID that does not match the dlg_magil pattern and raises an AttributeError"""
         with self.assertRaises(AttributeError):
             collection_from_aip('error_123', 'dlg-magil')
 
     def test_hargrett_har(self):
-        """Test for an AIP ID that matches the pattern: starts with har-"""
+        """Test for the pattern: starts with har-"""
         collection_id = collection_from_aip('har-ua20-002_0003_media', 'hargrett')
-        self.assertEqual('har-ua20-002', collection_id, "Problem with hargrett: har-")
+        self.assertEqual('har-ua20-002', collection_id, "Problem with hargrett_har")
 
     def test_hargrett_guan(self):
-        """Test for an AIP ID that matches the pattern: starts with guan_caes_0004"""
+        """Test for the pattern: starts with guan_caes_0004"""
         collection_id = collection_from_aip('guan_caes_0004-011', 'hargrett')
-        self.assertEqual('ua19-010', collection_id, "Problem with hargrett: guan")
+        self.assertEqual('ua19-010', collection_id, "Problem with hargrett_guan")
 
-    def test_hargrett_general_er(self):
-        """Test for an AIP ID that matches the pattern: anything before er (this test) or -web"""
+    def test_hargrett_general(self):
+        """Tests for the pattern: anything before er or -web"""
+        
+        # This collection id has er
         collection_id = collection_from_aip('harg-ms3770er0003', 'hargrett')
-        self.assertEqual('harg-ms3770', collection_id, "Problem with hargrett: general_er")
+        self.assertEqual('harg-ms3770', collection_id, "Problem with hargrett_general, er")
 
-    def test_hargrett_general_web(self):
-        """Test for an AIP ID that matches the pattern: anything before er or -web (this test)"""
+        # This collection id has web
         collection_id = collection_from_aip('harg-0000-web-202007-0003', 'hargrett')
-        self.assertEqual('harg-0000', collection_id, "Problem with hargrett: general")
+        self.assertEqual('harg-0000', collection_id, "Problem with hargrett_general, web")
 
     def test_hargrett_error(self):
-        """Test for an AIP ID that does not match any patterns and raises an AttributeError"""
+        """Test for an AIP ID that does not match any hargrett patterns and raises an AttributeError"""
         with self.assertRaises(AttributeError):
             collection_from_aip('wrong_123', 'hargrett')
 
     def test_magil_ggp(self):
-        """Test for an AIP ID that matches the pattern: magil-ggp-7 numbers-4 numbers-2 numbers"""
+        """Test for the pattern: magil-ggp-7 numbers-4 numbers-2 numbers"""
         collection_id = collection_from_aip('magil-ggp-2508399-2022-05', 'magil')
-        self.assertEqual('no-coll', collection_id, "Problem with magil: ggp")
+        self.assertEqual('no-coll', collection_id, "Problem with magil_ggp")
 
     def test_magil_error(self):
-        """Test for an AIP ID that does not match any patterns and raises an AttributeError"""
+        """Test for an AIP ID that does not match the magil pattern and raises an AttributeError"""
         with self.assertRaises(AttributeError):
             collection_from_aip('wrong_123', 'magil')
 
-    def test_russell_general1(self):
-        """Test for an AIP ID that matches the pattern: rbrl, dash (optional), 3 numbers
-        This AIP ID is used for digital archives"""
+    def test_russell_general(self):
+        """Tests for the pattern: rbrl, dash (optional), 3 numbers"""
+
+        # This AIP ID is used for digital archives
         collection_id = collection_from_aip('rbrl-153-er-000015', 'russell')
-        self.assertEqual('rbrl153', collection_id, "Problem with russell: general 1")
+        self.assertEqual('rbrl153', collection_id, "Problem with russell_general, digital")
 
-    def test_russell_general2(self):
-        """Test for an AIP ID that matches the pattern: rbrl, dash (optional), 3 numbers
-        This AIP ID is used for oral histories"""
+        # This AIP ID is used for oral histories
         collection_id = collection_from_aip('rbrl361aohp-002_media', 'russell')
-        self.assertEqual('rbrl361', collection_id, "Problem with russell: general 2")
+        self.assertEqual('rbrl361', collection_id, "Problem with russell_general, oral histories")
 
-    def test_russell_general3(self):
-        """Test for an AIP ID that matches the pattern: rbrl, dash (optional), 3 numbers
-        This AIP ID is used for web AIPs"""
+        # This AIP ID is used for web AIPs
         collection_id = collection_from_aip('rbrl-057-web-202302-0001', 'russell')
-        self.assertEqual('rbrl057', collection_id, "Problem with russell: general 3")
+        self.assertEqual('rbrl057', collection_id, "Problem with russell_general, web")
 
     def test_russell_error(self):
-        """Test for an AIP ID that does not match the pattern and raises an AttributeError"""
+        """Test for an AIP ID that does not match the russell pattern and raises an AttributeError"""
         with self.assertRaises(AttributeError):
             collection_from_aip('error_123', 'russell')
 
