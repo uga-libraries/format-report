@@ -19,6 +19,7 @@ class MyTestCase(unittest.TestCase):
         """Variables with constant values used in all the tests"""
         self.script_path = os.path.join('..', '..', 'merge_format_reports.py')
         self.nara_csv = 'NARA_PreservationActionPlan_FileFormats_test.csv'
+        self.standardize_csv = 'standardize_formats.csv'
         self.today = datetime.datetime.now().strftime('%Y-%m')
 
     def tearDown(self):
@@ -32,7 +33,7 @@ class MyTestCase(unittest.TestCase):
                 os.remove(file_path)
 
     def test_argument_error(self):
-        """Test for running the script without the second required argument"""
+        """Test for running the script without all the required arguments"""
         # Tests that the script exits due to the error.
         with self.assertRaises(subprocess.CalledProcessError):
             subprocess.run(f'python {self.script_path} reports_one', shell=True, check=True)
@@ -40,14 +41,13 @@ class MyTestCase(unittest.TestCase):
         # Tests if the expected message was produced.
         output = subprocess.run(f'python {self.script_path} reports_one', shell=True, stdout=subprocess.PIPE)
         msg_result = output.stdout.decode('utf-8')
-        msg_expected = 'Required argument nara_csv is missing\r\n' \
-                       'Script usage: python path/merge_format_reports.py report_folder nara_csv\r\n'
+        msg_expected = 'Not the expected number of arguments, report_folder and nara_csv and standardize_csv\r\n'
         self.assertEqual(msg_expected, msg_result, "Problem with test for error argument, message")
 
     def test_one_report(self):
         """Test for a report_folder that only contains one ARCHive format report and a usage report."""
         # Runs the script.
-        subprocess.run(f'python {self.script_path} reports_one {self.nara_csv}', shell=True)
+        subprocess.run(f'python {self.script_path} reports_one {self.nara_csv} {self.standardize_csv}', shell=True)
 
         # Tests if archive_formats_by_aip.csv has the expected values.
         result = csv_to_list(os.path.join('reports_one', f'archive_formats_by_aip_{self.today}.csv'))
@@ -123,7 +123,7 @@ class MyTestCase(unittest.TestCase):
     def test_three_reports(self):
         """Test for a report_folder that contains three ARCHive format archive_reports and a usage report"""
         # Runs the script.
-        subprocess.run(f'python {self.script_path} reports_three {self.nara_csv}', shell=True)
+        subprocess.run(f'python {self.script_path} reports_three {self.nara_csv} {self.standardize_csv}', shell=True)
 
         # Tests if archive_formats_by_aip.csv has the expected values.
         result = csv_to_list(os.path.join('reports_three', f'archive_formats_by_aip_{self.today}.csv'))
