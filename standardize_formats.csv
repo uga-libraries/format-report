@@ -98,6 +98,7 @@ ASCII C program,C program,executable
 "ASCII C program, with very long lines",C program,executable
 "ASCII C program, with very long lines, with CRLF line terminators",C program,executable
 "ASCII C program, with very long lines, with no line terminators",C program,executable
+"ASCII C program text, with very long lines",C program,executable
 ASCII C++ program,C++ program,executable
 "ASCII C++ program, with CRLF line terminators",C++ program,executable
 "ASCII C++ program, with CRLF, CR, LF line terminators",C++ program,executable
