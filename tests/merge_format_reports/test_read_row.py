@@ -8,7 +8,7 @@ class MyTestCase(unittest.TestCase):
         """Test for a row that has an AIP which does match any patterns for its group"""
         # Makes test input and runs the function being tested.
         report_row = ['1', '48', '0.001', 'Plain text', '', '', '', '', 'har-error-001_001']
-        aip_row_list, group_row = read_row(report_row, 'hargrett')
+        aip_row_list, group_row = read_row(report_row, 'hargrett', 'standardize_formats.csv')
 
         # Tests that aip_row_list contains the correct information.
         expected_aip = [['hargrett', 'UNABLE TO CALCULATE', 'har-error-001_001', 'text', 'Plain Text File',
@@ -24,7 +24,7 @@ class MyTestCase(unittest.TestCase):
         """Test for a row that has an unexpected group"""
         # Makes test input and runs the function being tested.
         report_row = ['1', '48', '0.001', 'Plain text', '', '', '', '', 'error_new_0001']
-        aip_row_list, group_row = read_row(report_row, 'error')
+        aip_row_list, group_row = read_row(report_row, 'error', 'standardize_formats.csv')
 
         # Tests that aip_row_list contains the correct information.
         expected_aip = [['error', 'UNABLE TO CALCULATE', 'error_new_0001', 'text', 'Plain Text File',
@@ -40,7 +40,7 @@ class MyTestCase(unittest.TestCase):
         """Test for a row that includes only one AIP"""
         # Makes test input and runs the function being tested.
         report_row = ['1', '17', '0.161', 'TIFF', '', '', '', '', 'zjf_skp_skp001']
-        aip_row_list, group_row = read_row(report_row, 'dlg')
+        aip_row_list, group_row = read_row(report_row, 'dlg', 'standardize_formats.csv')
 
         # Tests that aip_row_list contains the correct information.
         expected_aip = [['dlg', 'zjf_skp', 'zjf_skp_skp001', 'image', 'TIFF', 'TIFF|NO VALUE|NO VALUE', 'TIFF',
@@ -57,7 +57,7 @@ class MyTestCase(unittest.TestCase):
         # Makes test input and runs the function being tested.
         report_row = ['3', '386', '16.934', 'TIFF EXIF', '2.2', 'https://www.nationalarchives.gov.uk/PRONOM',
                       'x-fmt/387', '', 'arl_awc_awc343a|chat_scp_cvl205|satp_hrl_hrl039']
-        aip_row_list, group_row = read_row(report_row, 'dlg')
+        aip_row_list, group_row = read_row(report_row, 'dlg', 'standardize_formats.csv')
 
         # Tests that aip_row_list contains the correct information.
         expected_aip = [['dlg', 'arl_awc', 'arl_awc_awc343a', 'image', 'TIFF', 'TIFF EXIF|2.2|x-fmt/387',
@@ -78,7 +78,7 @@ class MyTestCase(unittest.TestCase):
         # Makes test input and runs the function being tested.
         report_row = ['2', '28656', '256468.469', 'MXF', '', '', '', 'Video is encoded in the following codec: DV',
                       'bmac_wsb-video_ac01012003|bmac_wsb-video_ac01012004']
-        aip_row_list, group_row = read_row(report_row, 'bmac')
+        aip_row_list, group_row = read_row(report_row, 'bmac', 'standardize_formats.csv')
 
         # Tests that aip_row_list contains the correct information.
         expected_aip = [['bmac', 'wsb-video', 'bmac_wsb-video_ac01012003', 'video', 'MXF', 'MXF|NO VALUE|NO VALUE',
@@ -99,7 +99,7 @@ class MyTestCase(unittest.TestCase):
                       'https://www.nationalarchives.gov.uk/PRONOM', 'x-fmt/384',
                       'File is encoded in the following wrapper:ProRes 422 HQ',
                       'bmac_99144ent-2|bmac_athdept_0066']
-        aip_row_list, group_row = read_row(report_row, 'bmac')
+        aip_row_list, group_row = read_row(report_row, 'bmac', 'standardize_formats.csv')
 
         # Tests that aip_row_list contains the correct information.
         expected_aip = [['bmac', 'peabody', 'bmac_99144ent-2', 'video', 'Quicktime',
