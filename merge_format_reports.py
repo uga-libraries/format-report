@@ -3,7 +3,7 @@
 Parameters:
     report_folder : the path to the folder which contains ARCHive's group file format reports and usage report (all CSVs)
     nara_csv : the path to NARA's Digital Preservation Plan spreadsheet (CSV)
-    standard_csv : the path to the file standardize_format.csv, which is in the script repository
+    standard_csv : the path to standardize_format.csv, which is in the script repository
 
 Returns:
 
@@ -250,7 +250,7 @@ def check_arguments(argument_list):
         else:
             errors.append(f"Standardize CSV '{argument_list[3]}' does not exist")
     else:
-        errors.append("Not the expected number of arguments, report_folder and nara_csv and standard_csv")
+        errors.append("Not the expected number of arguments, report_folder and nara_csv and standardize_csv")
 
     # Returns the results.
     return report_path, nara_path, standardize_path, errors
@@ -441,11 +441,12 @@ def match_nara_risk(df_format, df_nara):
     return df_result
 
 
-def read_report(report_path):
+def read_report(report_path, standardize_path):
     """Transform the data from an ARCHive group file format report into two lists
 
     Parameters:
         report_path : the path to the ARCHive group file format report
+        standardize_path : the path to standardize_format.csv
 
     Returns:
         aip_csv_rows : a list of lists, where each list is a row for the "by_aip" CSV
@@ -468,7 +469,7 @@ def read_report(report_path):
 
         # Gets the data from each row in the report.
         for row in report_info:
-            aip_row_list, group_row = read_row(row, archive_group)
+            aip_row_list, group_row = read_row(row, archive_group, standardize_path)
 
             # Adds the data to the archive_reports.
             # group_row is a list; aip_row_list is a list of lists, although it may only contain one list.
@@ -479,7 +480,7 @@ def read_report(report_path):
     return aip_csv_rows, group_csv_rows
 
 
-def read_row(row_data, archive_group):
+def read_row(row_data, archive_group, standardize_path):
     """Transform the data for one format in an ARCHive group file format report into two lists
 
     In addition to putting the data in the desired order, it replaces blank cells with "NO VALUE",
@@ -489,6 +490,7 @@ def read_row(row_data, archive_group):
     Parameters:
         row_data : data from one row of an ARCHive group file format report, from reading with the csv library
         archive_group : ARCHive code for the group (string)
+         standardize_path : the path to standardize_format.csv
 
     Returns:
         aip_rows : a list of lists, where each list has the data for each AIP that contains the format
@@ -499,7 +501,7 @@ def read_row(row_data, archive_group):
     row = ["NO VALUE" if x == "" else x for x in row_data]
 
     # Gets the format standardized name and format type for the format. Will be saved to both CSVs.
-    format_standard, format_type = standardize_format(row[3])
+    format_standard, format_type = standardize_format(row[3],  standardize_path)
 
     # Calculates the format identification: name|version|registry_key. Will be saved to both CSVs.
     format_id = f"{row[3]}|{row[4]}|{row[6]}"
@@ -557,7 +559,7 @@ def save_to_csv(csv_path, rows):
             csv_write.writerows(rows)
 
 
-def standardize_format(format_name):
+def standardize_format(format_name, standardize_path):
     """Find the standardized format name and format type for a format in standardize_formats.csv
 
     These values reduce the data variability so the summaries are more useful.
@@ -565,6 +567,7 @@ def standardize_format(format_name):
 
     Parameters:
         format_name : the name of a format (string)
+        standardize_path : the path to standardize_format.csv
 
     Returns:
         format standardized name : the standardized name of a format (string)
@@ -575,12 +578,9 @@ def standardize_format(format_name):
     if format_name.startswith("ERROR: cannot read"):
         return "IDENTIFICATION ERROR", "IDENTIFICATION ERROR"
 
-    # Path to standardize_formats.csv, which is in the script repo.
-    standardize_formats_csv = os.path.join(sys.path[1], "standardize_formats.csv")
-
     # Reads standardize_formats.csv and compares the format to every format in the CSV.
     # When there is a match (case-insensitive), returns the format standardized name and type.
-    with open(standardize_formats_csv) as standard_list:
+    with open(standardize_path, encoding='utf-8') as standard_list:
         read_standard_list = csv.reader(standard_list)
         for standard_row in read_standard_list:
             if format_name.lower() == standard_row[0].lower():
@@ -632,7 +632,7 @@ if __name__ == '__main__':
             continue
 
         # Gets a list of rows from the report to add to the CSVs.
-        aip_report_list, group_report_list = read_report(os.path.join(report_folder, report))
+        aip_report_list, group_report_list = read_report(os.path.join(report_folder, report), standardize_csv)
 
         # Saves the rows to the CSVs.
         save_to_csv(aip_csv, aip_report_list)
