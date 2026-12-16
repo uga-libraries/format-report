@@ -315,7 +315,7 @@ def match_nara_risk(df_format, df_nara):
     # Combines ARCHive format name and version, since NARA has that information in one column.
     # Removes " nan" from the combined column, which happens if there is no version.
     df_format['name_version'] = df_format['Format_Name'].str.lower() + " " + df_format['version_string']
-    df_format['name_version'] = df_format['name_version'].str.replace("\sNO VALUE$", "")
+    df_format['name_version'] = df_format['name_version'].str.replace(" NO VALUE", "")
 
     # Combines ARCHive registry name and registry key to make a PUID (PRONOM URI) that matches NARA's PUID formatting.
     # If the registry is not PRONOM (the only registry we use for NARA comparison), assigns "NO VALUE".
