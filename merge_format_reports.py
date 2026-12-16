@@ -236,7 +236,7 @@ def check_arguments(argument_list):
         else:
             errors.append(f"Report folder '{argument_list[1]}' does not exist")
         if os.path.exists(argument_list[2]):
-            if argument_list[2].startswith("NARA_PreservationActionPlan"):
+            if os.path.basename(argument_list[2]).startswith("NARA_PreservationActionPlan"):
                 nara_path = argument_list[2]
             else:
                 errors.append(f"NARA CSV '{argument_list[2]}' is not the path to NARA_PreservationActionPlan")
