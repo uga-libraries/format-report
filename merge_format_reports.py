@@ -356,7 +356,7 @@ def match_nara_risk(df_format, df_nara):
     # Combines ARCHive registry name and registry key to make a PUID (PRONOM URI) that matches NARA's PUID formatting.
     # If the registry is not PRONOM (the only registry we use for NARA comparison), assigns "NO VALUE".
     df_format['puid'] = np.where(df_format['Registry_Name'] == "https://www.nationalarchives.gov.uk/PRONOM",
-                                 "https://www.nationalarchives.gov.uk/pronom/" + df_format['Registry_Key'],
+                                 "https://pronom.nationalarchives.gov.uk" + df_format['Registry_Key'],
                                  "NO VALUE")
 
     # Makes ARCHive and NARA format names lowercase for case-insensitive matching.

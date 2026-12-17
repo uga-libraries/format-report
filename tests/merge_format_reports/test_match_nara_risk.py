@@ -23,7 +23,7 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['Electronic Mail Format', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'Electronic Mail Format',
-                     'https://www.nationalarchives.gov.uk/pronom/fmt/278', 'Low Risk', 'Retain', 'Format Name'],
+                     'https://pronom.nationalarchives.gov.uk/fmt/278', 'Low Risk', 'Retain', 'Format Name'],
                     ['ROM Image', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'ROM Image', np.nan, 'Moderate Risk',
                      'Retain', 'Format Name']]
         self.assertEqual(expected, result, "Problem with name_case")
@@ -45,7 +45,7 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['batch script', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'Batch Script',
-                     'https://www.nationalarchives.gov.uk/pronom/x-fmt/413', 'Moderate Risk', 'Retain', 'Format Name'],
+                     'https://pronom.nationalarchives.gov.uk/x-fmt/413', 'Moderate Risk', 'Retain', 'Format Name'],
                     ['Rom image', 'NO VALUE', 'NO VALUE', 'NO VALUE', 'ROM Image', np.nan, 'Moderate Risk',
                      'Retain', 'Format Name']]
         self.assertEqual(expected, result, "Problem with name_not_case")
@@ -67,7 +67,7 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['Lotus 1-2-3 Worksheet', '3.0', 'NO VALUE', 'NO VALUE', 'Lotus 1-2-3 Worksheet 3.0',
-                     'https://www.nationalarchives.gov.uk/pronom/x-fmt/115', 'Moderate Risk',
+                     'https://pronom.nationalarchives.gov.uk/x-fmt/115', 'Moderate Risk',
                      'Transform to CSV or XLSX', 'Format Name'],
                     ['Avid Pro Tools Session', '5.1-6.9', 'NO VALUE', 'NO VALUE',
                      'Avid Pro Tools Session 5.1-6.9', np.nan, 'High Risk', 'Transform to WAV if possible',
@@ -91,7 +91,7 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['lotus 1-2-3 worksheet', '3.0', 'NO VALUE', 'NO VALUE', 'Lotus 1-2-3 Worksheet 3.0',
-                     'https://www.nationalarchives.gov.uk/pronom/x-fmt/115', 'Moderate Risk',
+                     'https://pronom.nationalarchives.gov.uk/x-fmt/115', 'Moderate Risk',
                      'Transform to CSV or XLSX', 'Format Name'],
                     ['microsoft ACCESS', '2016', 'NO VALUE', 'NO VALUE', 'Microsoft Access 2016',
                      np.nan, 'Moderate Risk', 'Transform to CSV', 'Format Name']]
@@ -133,16 +133,16 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['XHTML', '1.1', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/103',
-                     'eXtensible Hypertext Markup Language 1.1', 'https://www.nationalarchives.gov.uk/pronom/fmt/103',
+                     'eXtensible Hypertext Markup Language 1.1', 'https://pronom.nationalarchives.gov.uk/fmt/103',
                      'Low Risk', 'Retain', 'PRONOM and Version'],
                     ['XHTML', '1.1', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/103',
-                     'Hypertext Markup Language 1.1', 'https://www.nationalarchives.gov.uk/pronom/fmt/103',
+                     'Hypertext Markup Language 1.1', 'https://pronom.nationalarchives.gov.uk/fmt/103',
                      'Low Risk', 'Retain', 'PRONOM and Version'],
                     ['Open XML Paper', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/657',
-                     'Microsoft XML Paper Specification 1.0', 'https://www.nationalarchives.gov.uk/pronom/fmt/657',
+                     'Microsoft XML Paper Specification 1.0', 'https://pronom.nationalarchives.gov.uk/fmt/657',
                      'Moderate Risk', 'Transform to PDF or possibly OXPS', 'PRONOM'],
                     ['Open XML Paper', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/657',
-                     'Open XML Paper Specification', 'https://www.nationalarchives.gov.uk/pronom/fmt/657', 'Low Risk',
+                     'Open XML Paper Specification', 'https://pronom.nationalarchives.gov.uk/fmt/657', 'Low Risk',
                      'Further research is required, possibly transform to PDF, or retain as OXPS', 'PRONOM']]
         self.assertEqual(expected, result, "Problem with puid_multiple")
 
@@ -161,10 +161,10 @@ class MyTestCase(unittest.TestCase):
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['ESRI ArcInfo Interchange File Format', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM',
                      'x-fmt/235', 'ESRI ArcInfo Interchange File Format',
-                     'https://www.nationalarchives.gov.uk/pronom/x-fmt/235', 'Moderate Risk',
+                     'https://pronom.nationalarchives.gov.uk/x-fmt/235', 'Moderate Risk',
                      'Transform to KML, ESRI Shapefile, and/or GML as appropriate', 'PRONOM and Name'],
                     ['MPEG-2 Video', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM', 'x-fmt/386',
-                     'MPEG-2 Video', 'https://www.nationalarchives.gov.uk/pronom/x-fmt/386',
+                     'MPEG-2 Video', 'https://pronom.nationalarchives.gov.uk/x-fmt/386',
                      'Low Risk', 'Retain', 'PRONOM and Name']]
         self.assertEqual(expected, result, "Problem with puid_name")
 
@@ -202,10 +202,10 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['CorelDraw', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM', 'x-fmt/31',
-                     'CorelDraw Compressed Drawing', 'https://www.nationalarchives.gov.uk/pronom/x-fmt/31',
+                     'CorelDraw Compressed Drawing', 'https://pronom.nationalarchives.gov.uk/x-fmt/31',
                      'High Risk', 'Transform to a TBD format, possibly PDF or TIFF', 'PRONOM'],
                     ['Digital Negative 1.0', 'NO VALUE', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/436',
-                     'Digital Negative Format 1.0', 'https://www.nationalarchives.gov.uk/pronom/fmt/436',
+                     'Digital Negative Format 1.0', 'https://pronom.nationalarchives.gov.uk/fmt/436',
                      'Low Risk', 'Retain', 'PRONOM']]
         self.assertEqual(expected, result, "Problem with puid_single")
 
@@ -223,10 +223,10 @@ class MyTestCase(unittest.TestCase):
         expected = [['Format_Name', 'Format_Version', 'Registry_Name', 'Registry_Key', 'NARA_Format_Name',
                      'NARA_PRONOM_URL', 'NARA_Risk_Level', 'NARA_Proposed_Preservation_Plan', 'NARA_Match_Type'],
                     ['CSS', '2.0', 'https://www.nationalarchives.gov.uk/PRONOM', 'x-fmt/224',
-                     'Cascading Style Sheets 2.0', 'https://www.nationalarchives.gov.uk/pronom/x-fmt/224',
+                     'Cascading Style Sheets 2.0', 'https://pronom.nationalarchives.gov.uk/x-fmt/224',
                      'Low Risk', 'Retain', 'PRONOM and Version'],
                     ['HTML', '5.1', 'https://www.nationalarchives.gov.uk/PRONOM', 'fmt/96',
-                     'Hypertext Markup Language 5.1', 'https://www.nationalarchives.gov.uk/pronom/fmt/96',
+                     'Hypertext Markup Language 5.1', 'https://pronom.nationalarchives.gov.uk/fmt/96',
                      'Low Risk', 'Retain', 'PRONOM and Version']]
         self.assertEqual(expected, result, "Problem with puid_version")
 
