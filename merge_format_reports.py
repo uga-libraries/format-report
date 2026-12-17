@@ -185,7 +185,7 @@ def collection_from_aip(aip_id, group):
         try:
             # Oral histories
             if aip_id.startswith("har-"):
-                coll_regex = re.match("^(har-ua[0-9]{2}-[0-9]{3})_", aip_id)
+                coll_regex = re.match("^(har-ua[0-9]{2}-[0-9]{3})[_|-]", aip_id)
                 return coll_regex.group(1)
 
             # College of Agriculture photographs
@@ -203,7 +203,7 @@ def collection_from_aip(aip_id, group):
 
             # All other identifiers
             else:
-                coll_regex = re.match("^(harg-ms[0-9a-z]+)-", aip_id)
+                coll_regex = re.match("^(harg-ms[0-9a-z]+)[_|-]", aip_id)
                 return coll_regex.group(1)
 
         except AttributeError:

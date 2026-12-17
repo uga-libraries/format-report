@@ -196,9 +196,15 @@ class MyTestCase(unittest.TestCase):
             collection_from_aip('error_123', 'dlg-magil')
 
     def test_hargrett_har(self):
-        """Test for the pattern: starts with har-"""
+        """Tests for the pattern: starts with har-"""
+
+        # Collection id ends before an underscore.
         collection_id = collection_from_aip('har-ua20-002_0003_media', 'hargrett')
-        self.assertEqual('har-ua20-002', collection_id, "Problem with hargrett_har")
+        self.assertEqual('har-ua20-002', collection_id, "Problem with hargrett_har, underscore")
+
+        # Collection id ends before a dash.
+        collection_id = collection_from_aip('har-ua97-061-155-018', 'hargrett')
+        self.assertEqual('har-ua97-061', collection_id, "Problem with hargrett_har, dash")
 
     def test_hargrett_guan(self):
         """Test for the pattern: starts with guan_caes_0004"""
@@ -216,7 +222,7 @@ class MyTestCase(unittest.TestCase):
         self.assertEqual('harg-ms3770', collection_id, "Problem with hargrett_er_legacy")
 
     def test_hargrett_general(self):
-        """Tests for the pattern: harg-ms and any numbers or letters following before the next dash"""
+        """Tests for the pattern: harg-ms and any numbers or letters following before the next dash or underscore"""
         
         # This is the current ER number
         collection_id = collection_from_aip('harg-ms3086-er-000004', 'hargrett')
@@ -233,6 +239,10 @@ class MyTestCase(unittest.TestCase):
         # This is a scan with no letters
         collection_id = collection_from_aip('harg-ms1283-002-042', 'hargrett')
         self.assertEqual('harg-ms1283', collection_id, "Problem with hargrett_general, scan_no_letters")
+
+        # This has an underscore after the collection instead of a dash
+        collection_id = collection_from_aip('harg-ms4580_0001_media', 'hargrett')
+        self.assertEqual('harg-ms4580', collection_id, "Problem with hargrett_general, underscore")
 
     def test_hargrett_error(self):
         """Test for an AIP ID that does not match any hargrett patterns and raises an AttributeError"""
