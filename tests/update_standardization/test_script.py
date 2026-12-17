@@ -35,7 +35,7 @@ class MyTestCase(unittest.TestCase):
         output = subprocess.run(f"python {script_path} reports_new_formats standardize_formats.csv",
                                 shell=True, stdout=subprocess.PIPE)
 
-        # Tests if the expected message was produced. In production, this is printed to the terminal.
+        # Tests if the expected message was produced.
         msg_result = output.stdout.decode("utf-8")
         msg_expected = "New formats were found: check new_formats.txt in report_folder\r\n"
         self.assertEqual(msg_expected, msg_result, "Problem with new_formats, message")
@@ -53,9 +53,10 @@ class MyTestCase(unittest.TestCase):
         output = subprocess.run(f"python {script_path} reports_no_new_formats standardize_formats.csv",
                                 shell=True, stdout=subprocess.PIPE)
 
-        # Tests that no message was produced. Only prints if there are new formats.
+        # Tests if the expected message was produced.
         msg_result = output.stdout.decode("utf-8")
-        self.assertEqual("", msg_result, "Problem with no_new_formats, message")
+        self.assertEqual("No new formats: standardize_formats.csv is up to date.\r\n", msg_result,
+                         "Problem with no_new_formats, message")
 
         # Tests that the new_formats.txt file was not created.
         result = os.path.exists(os.path.join("reports_no_new_formats", "new_formats.txt"))

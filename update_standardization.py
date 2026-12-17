@@ -187,3 +187,5 @@ if __name__ == '__main__':
     new_formats = new_formats_txt(formats_checked, report_folder)
     if new_formats:
         print("New formats were found: check new_formats.txt in report_folder")
+    else:
+        print("No new formats: standardize_formats.csv is up to date.")
