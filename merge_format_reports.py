@@ -160,7 +160,7 @@ def collection_from_aip(aip_id, group):
     # Digital Library of Georgia managing content for Hargrett Rare Book and Manuscript Library
     elif group == "dlg-hargrett":
         try:
-            coll_regex = re.match("^([a-z]{3,4}_[a-z0-9]{4})_", aip_id)
+            coll_regex = re.match("^([a-z]{3,4}_[a-z0-9]+)_", aip_id)
             return coll_regex.group(1)
         except AttributeError:
             raise AttributeError

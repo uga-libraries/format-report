@@ -139,9 +139,19 @@ class MyTestCase(unittest.TestCase):
             collection_from_aip('error_123', 'dlg')
 
     def test_dlg_hargrett_general(self):
-        """Test for the pattern: 3-4 letters, underscore, and 4 letters, numbers and/or dashes before a second underscore"""
+        """Test for the pattern: 3-4 letters, underscore, and any number of letters and numbers before an underscore"""
+
+        # Second part is numbers only
         collection_id = collection_from_aip('guan_1170_harg1170-070-026', 'dlg-hargrett')
-        self.assertEqual('guan_1170', collection_id, "Problem with dlg-hargrett_general")
+        self.assertEqual('guan_1170', collection_id, "Problem with dlg-hargrett_general, numbers")
+
+        # Second part is letters only
+        collection_id = collection_from_aip('guan_earnest_e119', 'dlg-hargrett')
+        self.assertEqual('guan_earnest', collection_id, "Problem with dlg-hargrett_general, letters")
+
+        # Second part is numbers and letters only
+        collection_id = collection_from_aip('guan_0708a_harg0708a-vb01-004', 'dlg-hargrett')
+        self.assertEqual('guan_0708a', collection_id, "Problem with dlg-hargrett_general, numbers and letters")
 
     def test_dlg_hargrett_error(self):
         """Test for an AIP ID that does not match the dlg_hargrett pattern and raises an AttributeError"""
