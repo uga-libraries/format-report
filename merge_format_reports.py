@@ -315,10 +315,10 @@ def csv_to_dataframe(csv_file):
     # Adds a prefix to the NARA dataframe columns that don't already start with NARA
     # so the source of the data is clear when the data is combined.
     if "NARA" in csv_file:
-        df.rename(columns={"Format_Name": "NARA_Format_Name",
-                           "File_Extensions": "NARA_File_Extensions",
-                           "PRONOM_URL": "NARA_PRONOM_URL",
-                           "Description_and_Justification": "NARA_Description_and_Justification"}, inplace=True)
+        df = df.rename(columns={"Format_Name": "NARA_Format_Name",
+                                "File_Extensions": "NARA_File_Extensions",
+                                "PRONOM_URL": "NARA_PRONOM_URL",
+                                "Description_and_Justification": "NARA_Description_and_Justification"})
 
     return df
 
@@ -400,7 +400,7 @@ def match_nara_risk(df_format, df_nara):
     df_result = df_merge[df_merge['NARA_Risk_Level'].notnull()].copy()
     df_result = df_result.assign(NARA_Match_Type="PRONOM and Version")
     df_unmatched = df_merge[df_merge['NARA_Risk_Level'].isnull()].copy()
-    df_unmatched.drop(nara_columns, inplace=True, axis=1)
+    df_unmatched = df_unmatched.drop(nara_columns, axis=1)
 
     # Technique 2: PRONOM Identifier and Format Name are both a match.
     df_merge = pd.merge(df_unmatched, df_nara[nara_columns], left_on=['puid', 'Format_Name'],
@@ -409,7 +409,7 @@ def match_nara_risk(df_format, df_nara):
     df_matched = df_matched.assign(NARA_Match_Type="PRONOM and Name")
     df_result = pd.concat([df_result, df_matched], ignore_index=True)
     df_unmatched = df_merge[df_merge['NARA_Risk_Level'].isnull()].copy()
-    df_unmatched.drop(nara_columns, inplace=True, axis=1)
+    df_unmatched = df_unmatched.drop(nara_columns, axis=1)
 
     # Technique 3: PRONOM Identifier is a match.
     df_merge = pd.merge(df_unmatched, df_nara[nara_columns], left_on='puid', right_on='NARA_PRONOM_URL', how="left")
@@ -417,7 +417,7 @@ def match_nara_risk(df_format, df_nara):
     df_matched = df_matched.assign(NARA_Match_Type="PRONOM")
     df_result = pd.concat([df_result, df_matched], ignore_index=True)
     df_unmatched = df_merge[df_merge['NARA_Risk_Level'].isnull()].copy()
-    df_unmatched.drop(nara_columns, inplace=True, axis=1)
+    df_unmatched = df_unmatched.drop(nara_columns, axis=1)
 
     # Technique 4: Format Name, and Format Version if it has one, are both a match.
     # This only works if the NARA Format Name is structured name[SPACE]version.
@@ -427,7 +427,7 @@ def match_nara_risk(df_format, df_nara):
     df_matched = df_matched.assign(NARA_Match_Type="Format Name")
     df_result = pd.concat([df_result, df_matched], ignore_index=True)
     df_unmatched = df_merge[df_merge['NARA_Risk_Level'].isnull()].copy()
-    df_unmatched.drop(nara_columns, inplace=True, axis=1)
+    df_unmatched = df_unmatched.drop(nara_columns, axis=1)
 
     # Adds default text for risk and match type for any that are still unmatched.
     df_unmatched = df_unmatched.copy()
@@ -452,7 +452,7 @@ def match_nara_risk(df_format, df_nara):
     df_matched = df_matched.assign(NARA_Match_Type="Format Name")
     df_result = pd.concat([df_result, df_matched], ignore_index=True)
     df_unmatched = df_merge[df_merge['NARA_Risk_Level'].isnull()].copy()
-    df_unmatched.drop(nara_columns, inplace=True, axis=1)
+    df_unmatched = df_unmatched.drop(nara_columns, axis=1)
 
     # Adds default text for risk and match type for any that are still unmatched.
     df_unmatched['NARA_Format_Name'] = "No Match"
@@ -463,8 +463,8 @@ def match_nara_risk(df_format, df_nara):
     # PART FOUR: CLEAN UP AND RETURN FINAL DATAFRAME
 
     # Removes the temporary columns used for better matching.
-    df_result.drop(["version_string", "name_version", "name_lower", "puid", "nara_format_lower", "nara_version"],
-                   inplace=True, axis=1)
+    df_result = df_result.drop(["version_string", "name_version", "name_lower", "puid",
+                                "nara_format_lower", "nara_version"], axis=1)
 
     return df_result
 
