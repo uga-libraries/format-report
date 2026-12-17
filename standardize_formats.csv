@@ -88,18 +88,34 @@ AppleWorks Drawing,AppleWorks Drawing,design
 AppleWorks Word Processor,AppleWorks Word Processor,text
 "ARC archive data, squeezed",FreeArc Archive Format,archive
 ART image format,ART image format,image
+"ASCII assembler program text, with CR line terminators",ASCII assembler program,executable
+"ASCII assembler program text, with CRLF line terminators",ASCII assembler program,executable
+"ASCII assembler program text, with very long lines, with CRLF line terminators",ASCII assembler program,executable
+"ASCII assembler program text, with very long lines, with CRLF, LF line terminators",ASCII assembler program,executable
 "ASCII assembler program, with CR line terminators",Assembler Source,executable
 "ASCII assembler program, with CRLF line terminators",Assembler Source,executable
 "ASCII assembler program, with very long lines, with CRLF line terminators",Assembler Source,executable
 "ASCII assembler program, with very long lines, with CRLF, LF line terminators",Assembler Source,executable
 ASCII C program,C program,executable
+ASCII C program text,C program,executable
+"ASCII C program text, with CRLF line terminators",C program,executable
+"ASCII C program text, with CRLF, LF line terminators",C program,executable
+"ASCII C program text, with very long lines",C program,executable
+"ASCII C program text, with very long lines, with CRLF line terminators",C program,executable
+"ASCII C program text, with very long lines, with no line terminators",C program,executable
 "ASCII C program, with CRLF line terminators",C program,executable
 "ASCII C program, with CRLF, LF line terminators",C program,executable
 "ASCII C program, with very long lines",C program,executable
 "ASCII C program, with very long lines, with CRLF line terminators",C program,executable
 "ASCII C program, with very long lines, with no line terminators",C program,executable
-"ASCII C program text, with very long lines",C program,executable
 ASCII C++ program,C++ program,executable
+ASCII C++ program text,C++ program,executable
+"ASCII C++ program text, with CRLF line terminators",C++ program,executable
+"ASCII C++ program text, with CRLF, CR, LF line terminators",C++ program,executable
+"ASCII C++ program text, with very long lines",C++ program,executable
+"ASCII C++ program text, with very long lines, with CRLF line terminators",C++ program,executable
+"ASCII C++ program text, with very long lines, with CRLF, LF line terminators",C++ program,executable
+"ASCII C++ program text, with very long lines, with no line terminators",C++ program,executable
 "ASCII C++ program, with CRLF line terminators",C++ program,executable
 "ASCII C++ program, with CRLF, CR, LF line terminators",C++ program,executable
 "ASCII C++ program, with very long lines",C++ program,executable
@@ -110,6 +126,7 @@ ASCII C++ program,C++ program,executable
 "ASCII mail text, with CRLF line terminators",Mail text,message
 "ASCII mail text, with very long lines, with CRLF line terminators",Mail text,message
 "ASCII news text, with CR line terminators",News or mail,message
+"ASCII Pascal program text, with CRLF line terminators",Pascal program,executable
 "ASCII Pascal program, with CRLF line terminators",Pascal program,executable
 ASF,Advanced Systems Format,video
 "assembler source, ASCII text",Assembler Source,executable
@@ -126,6 +143,7 @@ Audio/Video Interleaved Format,Audio/Video Interleaved Format,video
 AVI,Audio/Video Interleaved Format,video
 BDAV,Blu-ray,video
 Big-endian UTF-16 Unicode C program,C program,executable
+Big-endian UTF-16 Unicode C program text,C program,executable
 Binary File,Binary File,application
 Blu-ray Clip info,Blu-ray,video
 Blu-ray Clip info / Blu-ray Clip info,Blu-ray,video
@@ -252,7 +270,9 @@ ISO 9660 CD-ROM filesystem data,ISO 9660 CD-ROM filesystem data,application
 "ISO Media, MPEG v4 system, 3GPP JVT AVC",ISO Media,video
 "ISO Media, MPEG v4 system, iTunes AVC-LC",ISO Media,video
 "ISO Media, MPEG v4 system, version 1",ISO Media,video
+"ISO-8859 C program text, with CRLF line terminators",C program,executable
 "ISO-8859 C program, with CRLF line terminators",C program,executable
+"ISO-8859 C++ program text, with very long lines, with CRLF line terminators",C++ program,executable
 "ISO-8859 C++ program, with very long lines, with CRLF line terminators",C++ program,executable
 "ISO-8859 news text, with CR line terminators",News or mail,message
 Java Archive Format,Java Archive Format,archive
@@ -279,6 +299,7 @@ Keyhole Markup Language,KML,geographic_data
 "LaTeX document, ASCII text, with very long lines, with CRLF line terminators",LaTeX document,text
 "LaTeX document, Non-ISO extended-ASCII text, with CRLF, CR line terminators",LaTeX document,text
 Lisp/Scheme program,Lisp,executable
+Lisp/Scheme program text,Lisp program,executable
 LOCK File,LOCK File,database
 Log File,Log File,application
 Lotus 1-2-3,Lotus 1-2-3,spreadsheet
@@ -433,6 +454,7 @@ news or mail text,News or mail,message
 "news or mail, Non-ISO extended-ASCII text, with very long lines, with CRLF line terminators",News or mail,message
 NeXT/Sun sound,NeXT/Sun sound,application
 Non-ISO extended-ASCII C program,C program,executable
+Non-ISO extended-ASCII C program text,C program,executable
 "Non-ISO extended-ASCII mail text, with CR line terminators",Mail text,message
 Office Open XML Document,Microsoft Office Open XML Document,text
 Office Open XML Document (Macros Enabled),Microsoft Office Open XML Document,text
@@ -580,12 +602,18 @@ txt,Plain Text File,text
 uLaw/AU Audio File,ULAW/AU,audio
 "Unicode text, UTF-32, big-endian",Unicode text,text
 Unknown Binary,Unknown Binary,application
+"UTF-8 Unicode (with BOM) C program text, with very long lines, with CRLF line terminators",C program,executable
 "UTF-8 Unicode (with BOM) C program, with very long lines, with CRLF line terminators",C program,executable
+"UTF-8 Unicode (with BOM) C++ program text, with very long lines",C++ program,executable
 "UTF-8 Unicode (with BOM) C++ program, with very long lines",C++ program,executable
+"UTF-8 Unicode C program text, with very long lines",C program,executable
 "UTF-8 Unicode C program, with very long lines",C program,executable
 UTF-8 Unicode C++ program,C++ program,executable
+UTF-8 Unicode C++ program text,C++ program,executable
+"UTF-8 Unicode C++ program text, with very long lines",C++ program,executable
 "UTF-8 Unicode C++ program, with very long lines",C++ program,executable
 "UTF-8 Unicode mail text, with CRLF line terminators",Mail text,message
+"UTF-8 Unicode Pascal program text, with very long lines",Pascal program,executable
 "UTF-8 Unicode Pascal program, with very long lines",Pascal program,executable
 vCard,vCard,text
 Verity Collection Index Descriptor File,Verity Collection,application
@@ -646,4 +674,3 @@ XSL Transformations,XSL,structured_text
 ZIP Format,ZIP Format,archive
 ZLIB Compressed Data Format,ZLIB,archive
 ZSoft Paintbrush PiCture eXchange,PCX,image
-,,
