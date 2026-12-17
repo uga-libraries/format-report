@@ -89,13 +89,20 @@ and add collections, standardized format type and name, and NARA preservation in
    - Both reports have format information and NARA preservation information.
 
 
-2. Review and update the NARA matches in Excel, following the [Match Guidelines](archive_nara_match_guidelines.md).
+2. The script will print a warning if there are new AIP ID patterns that prevented calculating the collection id.
+   Review the archive_formats_by_aip report for any with "UNABLE TO CALCULATE" in the collection column.
+   Update the function collection_from_aip() to include the new patterns or expand existing ones to match,
+   and add an example of each to the function's unit tests.
+   Use ARCHive application to determine what the collection id is.
 
 
-3. Run the fix_excel.py script to fix the version numbers and blank rows from opening the CSVs in Excel.
+3. Review and update the NARA matches in Excel, following the [Match Guidelines](archive_nara_match_guidelines.md).
 
 
-4. Save a copy of both versions of both spreadsheets to the Format Analysis folder in Teams for this year,
+4. Run the fix_excel.py script to fix the version numbers and blank rows from opening the CSVs in Excel.
+
+
+5. Save a copy of both versions of both spreadsheets to the Format Analysis folder in Teams for this year,
    in a folder named archive_reports_merged. 
    The CSV is the authoritative version, because version numbers are correct. Do not open it in Excel. 
    The Excel version is for additional manual analysis, but note that the version number may be incorrect.
