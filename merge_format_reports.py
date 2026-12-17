@@ -192,9 +192,18 @@ def collection_from_aip(aip_id, group):
             elif aip_id.startswith("guan_caes_0004"):
                 return "ua19-010"
 
+            # Web AIP with no collection
+            elif aip_id.startswith("harg-0000"):
+                return "no-coll"
+
+            # Legacy ER numbers
+            elif re.match('^harg-ms\d{4}er', aip_id):
+                coll_regex = re.match("^(.*)er", aip_id)
+                return coll_regex.group(1)
+
             # All other identifiers
             else:
-                coll_regex = re.match("^(.*)(er|-web)", aip_id)
+                coll_regex = re.match("^(harg-ms[0-9a-z]+)-", aip_id)
                 return coll_regex.group(1)
 
         except AttributeError:

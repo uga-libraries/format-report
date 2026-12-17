@@ -195,16 +195,34 @@ class MyTestCase(unittest.TestCase):
         collection_id = collection_from_aip('guan_caes_0004-011', 'hargrett')
         self.assertEqual('ua19-010', collection_id, "Problem with hargrett_guan")
 
-    def test_hargrett_general(self):
-        """Tests for the pattern: anything before er or -web"""
-        
-        # This collection id has er
-        collection_id = collection_from_aip('harg-ms3770er0003', 'hargrett')
-        self.assertEqual('harg-ms3770', collection_id, "Problem with hargrett_general, er")
+    def test_hargrett_web_no_coll(self):
+        """Test for the pattern: starts with harg-0000"""
+        collection_id = collection_from_aip('harg-0000-web-202111-0001', 'hargrett')
+        self.assertEqual('no-coll', collection_id, "Problem with hargrett_web_no_coll")
 
-        # This collection id has web
-        collection_id = collection_from_aip('harg-0000-web-202007-0003', 'hargrett')
-        self.assertEqual('harg-0000', collection_id, "Problem with hargrett_general, web")
+    def test_hargrett_er_legacy(self):
+        """Test for the pattern: starts with harg-ms####er"""
+        collection_id = collection_from_aip('harg-ms3770er0003', 'hargrett')
+        self.assertEqual('harg-ms3770', collection_id, "Problem with hargrett_er_legacy")
+
+    def test_hargrett_general(self):
+        """Tests for the pattern: harg-ms and any numbers or letters following before the next dash"""
+        
+        # This is the current ER number
+        collection_id = collection_from_aip('harg-ms3086-er-000004', 'hargrett')
+        self.assertEqual('harg-ms3086', collection_id, "Problem with hargrett_general, er")
+
+        # This is a web AIP with a collection
+        collection_id = collection_from_aip('harg-ms4534-web-202405-0001', 'hargrett')
+        self.assertEqual('harg-ms4534', collection_id, "Problem with hargrett_general, web")
+
+        # This is a scan with letters
+        collection_id = collection_from_aip('harg-ms1283a-001-007', 'hargrett')
+        self.assertEqual('harg-ms1283a', collection_id, "Problem with hargrett_general, scan_letters")
+
+        # This is a scan with no letters
+        collection_id = collection_from_aip('harg-ms1283-002-042', 'hargrett')
+        self.assertEqual('harg-ms1283', collection_id, "Problem with hargrett_general, scan_no_letters")
 
     def test_hargrett_error(self):
         """Test for an AIP ID that does not match any hargrett patterns and raises an AttributeError"""
