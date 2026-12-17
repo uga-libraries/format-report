@@ -59,7 +59,11 @@ Format type is based on MIME type and format name is based on PRONOM, with local
    and record that in the appropriate columns of standardize_formats.csv.
 
 
-4. Open standardize_formats.csv in a spreadsheet program
+4. Run the script again, repeating steps 1-3, until no new_formats.txt is made.
+   Not clear why, but sometimes it doesn't get them all the first time.
+
+
+5. Open standardize_formats.csv in a spreadsheet program
    * Check for standardized format names assigned to multiple types.
      * Copy the two columns to another sheet.
      * Remove duplicates across both columns.
