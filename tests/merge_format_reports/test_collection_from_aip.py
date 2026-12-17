@@ -39,6 +39,16 @@ class MyTestCase(unittest.TestCase):
         collection_id = collection_from_aip('bmac_walb-video_0134', 'bmac')
         self.assertEqual('walb', collection_id, "Problem with bmac_walb-video")
 
+    def test_bmac_rabbitbox(self):
+        """Test for the pattern: starts with rabbitbox"""
+        collection_id = collection_from_aip('rabbitbox_0089', 'bmac')
+        self.assertEqual('rabbitbox', collection_id, "Problem with bmac_rabbitbox")
+
+    def test_bmac_vanderkt(self):
+        """Test for the pattern: starts with vanderkt"""
+        collection_id = collection_from_aip('vanderkt_2275', 'bmac')
+        self.assertEqual('vanderkt', collection_id, "Problem with bmac_vanderkt")
+
     def test_bmac_general(self):
         """Tests for the pattern: letters, numbers, and dashes between 'bmac_' and '_'"""
 

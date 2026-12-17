@@ -94,6 +94,13 @@ def collection_from_aip(aip_id, group):
             elif aip_id.startswith("bmac_walb"):
                 return "walb"
 
+            # AIPs that don't have bmac in the collection (vanderkt is only some of them)
+            elif aip_id.startswith("rabbitbox"):
+                return "rabbitbox"
+
+            elif aip_id.startswith("vanderkt"):
+                return "vanderkt"
+
             else:
                 coll_regex = re.match("^bmac_([a-z0-9-]+)_", aip_id)
                 return coll_regex.group(1)
