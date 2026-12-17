@@ -241,6 +241,11 @@ class MyTestCase(unittest.TestCase):
         with self.assertRaises(AttributeError):
             collection_from_aip('error_123', 'russell')
 
+    def test_retd(self):
+        """Test for an AIP ID from UGAResETD, which does not have collections"""
+        collection_id = collection_from_aip('etd-doctoral_last_first_200512_phd', 'retd')
+        self.assertEqual('no-coll', collection_id, "Problem with retd")
+
     def test_value_error(self):
         """Test for a group that does match any of the groups and raises a ValueError"""
         with self.assertRaises(ValueError):

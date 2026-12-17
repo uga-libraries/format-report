@@ -219,6 +219,11 @@ def collection_from_aip(aip_id, group):
         except AttributeError:
             raise AttributeError
 
+    # UGA Restricted Theses and Dissertations.
+    # Not currently using collections in this group.
+    elif group == 'retd':
+        return "no-coll"
+
     # This would catch a new group.
     else:
         raise ValueError
